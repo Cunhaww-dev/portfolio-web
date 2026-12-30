@@ -144,7 +144,70 @@ export const sites: Site[] = [
 ]
 
 /** Negócios fictícios, feitos para mostrar outros estilos de site */
-export const concepts: Site[] = []
+export const concepts: Site[] = [
+  {
+    slug: 'padaria',
+    name: 'Padaria Sabiá',
+    kind: 'concept',
+    summary: {
+      pt: 'Padaria de bairro em Guarulhos. A manchete é o horário das fornadas, ao vivo: o que já saiu fica riscado e a próxima fornada ganha destaque.',
+      en: 'A neighborhood bakery in Guarulhos. The headline is the baking schedule, live: past batches are crossed out and the next one is highlighted.',
+    },
+    story: {
+      pt: 'Um negócio fictício, para mostrar um site com cara de comércio de bairro. As cores vêm do saquinho de pão e da lousa de preços.',
+      en: 'A made-up business, to show a site that feels like a local shop. The colors come from the bread bag and the price chalkboard.',
+    },
+    did: [
+      {
+        pt: 'Horário das fornadas que muda conforme a hora de São Paulo',
+        en: 'A baking schedule that changes with the time in São Paulo',
+      },
+      {
+        pt: 'Cardápio com preços e encomenda de bolo que monta a mensagem do WhatsApp',
+        en: 'A menu with prices and a cake order form that writes the WhatsApp message',
+      },
+      {
+        pt: 'Mapa ilustrado e horário com o status de aberto agora',
+        en: 'An illustrated map and opening hours with an open now status',
+      },
+    ],
+    stack: ['React', 'Vite', 'Tailwind', 'GSAP', 'Lenis'],
+    url: '/conceitos/padaria/',
+    urlLabel: 'Padaria Sabiá',
+    shots: shots('padaria'),
+  },
+  {
+    slug: 'contabil',
+    name: 'Duas Vias Contabilidade',
+    kind: 'concept',
+    summary: {
+      pt: 'Escritório de contabilidade para MEI e pequenas empresas, com os prazos do mês num calendário e a guia do DAS chegando pelo WhatsApp.',
+      en: 'An accounting office for MEI and small businesses, with the monthly deadlines in a calendar and the DAS tax slip sent on WhatsApp.',
+    },
+    story: {
+      pt: 'Um negócio fictício, para mostrar um site sério sem cara de banco. A linguagem é a do dono de pequeno negócio, não a do contador.',
+      en: 'A made-up business, to show a serious site that does not look like a bank. The words are the ones a small business owner uses, not an accountant.',
+    },
+    did: [
+      {
+        pt: 'Calendário de prazos com as regras reais de dia útil e feriado',
+        en: 'A deadline calendar with the real business day and holiday rules',
+      },
+      {
+        pt: 'Serviços com etiqueta de todo mês ou uma vez só',
+        en: 'Services tagged as monthly or one time',
+      },
+      {
+        pt: 'Formulário de orçamento com validação, em modo demonstração',
+        en: 'A quote form with validation, in demo mode',
+      },
+    ],
+    stack: ['React', 'Vite', 'Tailwind', 'GSAP', 'Zod'],
+    url: '/conceitos/contabil/',
+    urlLabel: 'Duas Vias Contabilidade',
+    shots: shots('contabil'),
+  },
+]
 
 export type OtherProject = {
   name: Text

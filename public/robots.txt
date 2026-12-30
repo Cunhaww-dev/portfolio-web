@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Os sites conceito são negócios fictícios
+Disallow: /conceitos/
 
 Sitemap: https://www.lucasfabri.com.br/sitemap.xml
