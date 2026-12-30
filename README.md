@@ -1,120 +1,64 @@
-# Lucas Fabri | Portfolio
+# Lucas Fabri | Portfólio
 
-Portfólio pessoal desenvolvido para apresentar meu perfil como engenheiro de software, destacar projetos publicados e facilitar o contato com clientes, recrutadores e parceiros.
+O meu portfólio, no ar em [lucasfabri.com.br](https://www.lucasfabri.com.br).
 
-O projeto foi construído com foco em experiência visual, animações suaves, performance e organização de componentes reutilizáveis.
+Ele tem três páginas:
 
-## Preview
-
-- Hero com apresentação pessoal e tempo de experiência calculado dinamicamente
-- Faixa animada com tecnologias utilizadas
-- Seções com animações e transições visuais
-- Showcase horizontal com projetos e links externos
-- Modal de contato com validação de formulário e envio via Formspree
+- **Início:** quem eu sou, o VetInfo, os sites que eu fiz, outros projetos e a minha trajetória desenhada como um `git log --graph`.
+- **/vetinfo:** o case do VetInfo, com arquitetura, decisões, testes, IA e infra.
+- **/sites:** os sites para pequenos negócios, com o site inteiro rolando dentro de um celular.
 
 ## Stack
 
-- React 19
-- TypeScript
-- Vite
-- TanStack Router
+- React 19, TypeScript e Vite
+- TanStack Router (rotas por arquivo)
 - Tailwind CSS v4
-- Framer Motion
-- GSAP + ScrollTrigger
-- React Hook Form
-- Zod
-- Biome
+- GSAP com ScrollTrigger e SplitText, e Lenis para a rolagem suave no computador
+- React Hook Form e Zod no formulário de contato (Formspree)
+- Shiki para os trechos de código
+- Prettier para formatar e Biome para o lint
 
-## Estrutura principal
-
-O projeto está organizado em torno da rota principal e de componentes visuais reutilizáveis:
-
-- `src/routes/index.tsx`: monta a landing page principal do portfólio
-- `src/components/hero.tsx`: seção inicial com apresentação pessoal
-- `src/components/trustLogos.tsx`: marquee com logos das tecnologias
-- `src/components/horizontalScroll.tsx`: vitrine horizontal de projetos com GSAP
-- `src/components/contactModal.tsx`: formulário de contato com validação
-- `src/lib/modal-context.tsx`: controle global de abertura e fechamento do modal
-
-## Funcionalidades
-
-- Header fixo com mudança visual durante o scroll
-- Layout de apresentação com foco em front-end moderno
-- Destaque visual para stack e tecnologias dominadas
-- Cards de projetos com links para demo e repositório
-- Animações com Framer Motion, GSAP e efeitos de reveal
-- Formulário com validação usando `react-hook-form` + `zod`
-- Envio de mensagens para o Formspree
-- Feedback visual com `react-hot-toast`
-
-## Como rodar localmente
-
-### Pré-requisitos
-
-- Node.js 20+ recomendado
-- pnpm
-
-### Instalação
+## Como rodar
 
 ```bash
 pnpm install
+pnpm dev            # http://localhost:5173
+pnpm build          # tipos + build de produção em dist/
+pnpm preview        # serve o build
+pnpm format         # formata com o Prettier
+pnpm format:check   # confere a formatação
+pnpm lint           # lint com o Biome
 ```
 
-### Desenvolvimento
+## Onde mudar cada coisa
+
+| O que                       | Onde                                |
+| --------------------------- | ----------------------------------- |
+| Textos, links e contatos    | `src/data/profile.ts`               |
+| Sites e outros projetos     | `src/data/projects.ts`              |
+| Trajetória (git log)        | `src/data/timeline.ts`              |
+| Conteúdo do case do VetInfo | `src/data/vetinfo.ts`               |
+| Cores, fontes e tamanhos    | `@theme` em `src/index.css`         |
+| Endpoint do formulário      | `src/components/contact-dialog.tsx` |
+
+## Prints dos sites
+
+Os prints ficam em `public/images/sites/`. Para tirar de novo:
 
 ```bash
-pnpm dev
+pnpm dev                                   # precisa estar rodando para os sites conceito
+CHROME_PATH=/caminho/do/chrome pnpm shots  # todos
+CHROME_PATH=/caminho/do/chrome pnpm shots lins
 ```
 
-### Build de produção
+## Sites conceito
 
-```bash
-pnpm build
-```
+Os sites conceito (negócios fictícios) moram em repositórios próprios. O build de cada um vai para `public/conceitos/<nome>/`, com o comando `pnpm build:portfolio` rodado dentro do repositório do site.
 
-### Preview local da build
+## Deploy
 
-```bash
-pnpm preview
-```
+Vercel. O `vercel.json` manda toda rota para o `index.html`, menos as pastas `conceitos/`, `images/` e `assets/`, que são arquivos estáticos.
 
-### Formatação
+## Animações e acessibilidade
 
-```bash
-pnpm format
-```
-
-## Contato
-
-O modal de contato envia os dados para um endpoint do Formspree configurado diretamente no componente:
-
-- `src/components/contactModal.tsx`
-
-Se quiser trocar o destino do formulário, basta atualizar o valor de `FORMSPREE_ENDPOINT`.
-
-## Projetos exibidos
-
-A vitrine principal atualmente apresenta projetos como:
-
-- Dashboard Boilerplate
-- Lins Services Landing Page
-- Buscador de Animes
-- Smooth Landing Page
-- Projetos educacionais em Node.js
-
-Esses dados estão centralizados em:
-
-- `src/components/horizontalScroll.tsx`
-
-## Observações
-
-- O projeto usa `TanStack Router`, mas hoje o foco principal está na rota inicial do portfólio.
-- As rotas `/about` e `/contact` existem no código, porém ainda estão como placeholders.
-- O visual depende de assets presentes em `public/`, como imagens dos projetos, ícones da stack e foto de perfil.
-
-## Autor
-
-Lucas da Cunha Fabri
-
-- GitHub: [@Cunhaww-dev](https://github.com/Cunhaww-dev)
-- LinkedIn: [Lucas da Cunha Fabri](https://www.linkedin.com/in/lucas-da-cunha-fabri-b34ab4312/)
+Toda animação passa por `gsap.matchMedia()` e só roda quando a pessoa não pediu menos movimento no sistema. Sem animação, o conteúdo aparece completo e o celular da página `/sites` vira uma tela que dá para rolar com o dedo.
