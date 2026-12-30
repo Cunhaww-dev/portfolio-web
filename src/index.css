@@ -211,6 +211,13 @@
     background: var(--color-papel);
   }
 
+  /* Folga na máscara de cada letra do nome: o espaçamento negativo
+     deixa o desenho da letra passar da caixa, e o overflow cortava */
+  .hero-char-mask {
+    padding: 0.1em 0.12em;
+    margin: -0.1em -0.12em;
+  }
+
   .ref {
     display: inline-flex;
     align-items: center;

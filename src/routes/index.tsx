@@ -46,13 +46,21 @@ function Home() {
 
       mm.add(MOTION_OK, () => {
         // Entrada da página: o nome sobe letra por letra, o resto vem depois
+        // A máscara de cada letra ganha folga no .hero-char-mask, e sai ao
+        // terminar: com o espaçamento negativo ela cortava o fim do "s"
         const split = SplitText.create('[data-hero-name]', {
           type: 'chars',
           mask: 'chars',
+          charsClass: 'hero-char',
         })
         gsap
           .timeline({ defaults: { ease: 'expo.out' } })
-          .from(split.chars, { yPercent: 110, duration: 1.1, stagger: 0.035 })
+          .from(split.chars, {
+            yPercent: 110,
+            duration: 1.1,
+            stagger: 0.035,
+            onComplete: () => split.revert(),
+          })
           .from(
             '[data-hero-photo]',
             { clipPath: 'inset(100% 0 0 0)', duration: 1.1 },
