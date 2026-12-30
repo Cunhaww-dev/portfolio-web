@@ -10,6 +10,7 @@ import { Header } from '../components/header'
 import { ScrollTrigger } from '../lib/gsap'
 import { ContactProvider } from '../lib/modal-context'
 import { SmoothScroll, useLenis } from '../lib/smooth-scroll'
+import { useDocumentMeta } from '../lib/use-document-meta'
 
 export const Route = createRootRoute({
   component: RootLayout,
@@ -37,7 +38,11 @@ function RootLayout() {
   )
 }
 
-/** Volta ao topo ao trocar de página e recalcula as animações de rolagem */
+/**
+ * Depois de cada troca de página, o router já colocou a rolagem no lugar certo:
+ * no topo numa página nova, ou onde a pessoa estava ao voltar. Aqui o Lenis
+ * só se alinha a essa posição, e as animações de rolagem são recalculadas.
+ */
 function RouteEffects() {
   const lenis = useLenis()
   const { pathname, hash } = useRouterState({
@@ -48,9 +53,9 @@ function RouteEffects() {
   })
 
   useEffect(() => {
-    if (!hash) lenis?.scrollTo(0, { immediate: true })
     const id = requestAnimationFrame(() => {
       lenis?.resize()
+      lenis?.scrollTo(window.scrollY, { immediate: true, force: true })
       ScrollTrigger.refresh()
     })
     return () => cancelAnimationFrame(id)
@@ -64,6 +69,11 @@ function RouteEffects() {
 }
 
 function NotFound() {
+  useDocumentMeta(
+    'Página não encontrada | Lucas Fabri',
+    'Essa página não existe. Os projetos do Lucas Fabri estão na página inicial.',
+    { noindex: true },
+  )
   return (
     <section className="shell flex min-h-[70svh] flex-col justify-center pt-28 pb-16">
       <h1 className="text-h1 font-extrabold">Essa página não existe.</h1>

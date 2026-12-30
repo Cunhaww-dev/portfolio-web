@@ -85,7 +85,10 @@ function getHighlighter() {
       ],
       engine: createJavaScriptRegexEngine(),
     })
-  })()
+  })().catch((error) => {
+    highlighter = null
+    throw error
+  })
   return highlighter
 }
 

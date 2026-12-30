@@ -21,8 +21,17 @@ const SITES = [
   { slug: 'lins', url: 'https://linsservices.com.br/' },
   { slug: 'cantinho', url: 'https://cantinhopetlp.vercel.app/' },
   { slug: 'vetinfo-lp', url: 'https://www.vetinfo.com.br/' },
-  { slug: 'padaria', url: 'http://localhost:5173/conceitos/padaria/' },
-  { slug: 'contabil', url: 'http://localhost:5173/conceitos/contabil/' },
+  // Os conceitos só existem depois do build:portfolio de cada repositório
+  {
+    slug: 'padaria',
+    url: 'http://localhost:5173/conceitos/padaria/',
+    requires: 'public/conceitos/padaria/index.html',
+  },
+  {
+    slug: 'contabil',
+    url: 'http://localhost:5173/conceitos/contabil/',
+    requires: 'public/conceitos/contabil/index.html',
+  },
 ]
 
 const OUT = 'public/images/sites'
@@ -60,7 +69,7 @@ const browser = await puppeteer.launch({
   args: ['--no-sandbox', '--hide-scrollbars'],
 })
 
-for (const site of SITES.filter((s) => !only || s.slug === only)) {
+async function capture(site) {
   // Computador
   const desktop = await browser.newPage()
   await desktop.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 })
@@ -109,8 +118,19 @@ for (const site of SITES.filter((s) => !only || s.slug === only)) {
     .webp({ quality: 74 })
     .toFile(`${OUT}/${site.slug}-mobile-full.webp`)
   await mobile.close()
+}
 
-  console.log(`ok: ${site.slug}`)
+for (const site of SITES.filter((s) => !only || s.slug === only)) {
+  if (site.requires && !fs.existsSync(site.requires)) {
+    console.log(`pulei: ${site.slug} (falta ${site.requires})`)
+    continue
+  }
+  try {
+    await capture(site)
+    console.log(`ok: ${site.slug}`)
+  } catch (error) {
+    console.log(`erro: ${site.slug} (${error.message})`)
+  }
 }
 
 await browser.close()

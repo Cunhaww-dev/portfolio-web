@@ -9,11 +9,14 @@ import {
 } from 'react'
 import type { ReactNode } from 'react'
 import type { Topic } from '../components/contact-dialog'
+import { ContactFallback } from '../components/contact-fallback'
 
 // O formulário (zod e react-hook-form) só carrega quando faz falta
 const loadDialog = () => import('../components/contact-dialog')
 const ContactDialog = lazy(() =>
-  loadDialog().then((m) => ({ default: m.ContactDialog })),
+  loadDialog()
+    .then((m) => ({ default: m.ContactDialog }))
+    .catch(() => ({ default: ContactFallback })),
 )
 
 type ContactContextValue = {
@@ -31,7 +34,9 @@ export function ContactProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const idle =
       window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 2500))
-    idle(() => void loadDialog())
+    idle(() => {
+      loadDialog().catch(() => {})
+    })
   }, [])
 
   const openContact = useCallback((next: Topic = 'vaga') => {

@@ -56,18 +56,27 @@ function SitesPage() {
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
-        const split = SplitText.create('[data-split]', {
+        // autoSplit refaz as linhas quando a fonte carrega ou a tela muda
+        SplitText.create('[data-split]', {
           type: 'lines',
           mask: 'lines',
+          autoSplit: true,
+          onSplit: (self) =>
+            gsap.from(self.lines, {
+              yPercent: 105,
+              duration: 1,
+              stagger: 0.09,
+              ease: 'expo.out',
+            }),
         })
-        gsap
-          .timeline({ defaults: { ease: 'expo.out' } })
-          .from(split.lines, { yPercent: 105, duration: 1, stagger: 0.09 })
-          .from(
-            '[data-fade]',
-            { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.08 },
-            0.35,
-          )
+        gsap.from('[data-fade]', {
+          y: 18,
+          autoAlpha: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          delay: 0.35,
+          ease: 'expo.out',
+        })
       })
       return () => mm.revert()
     },

@@ -144,6 +144,7 @@ export function Header() {
                 key={item.to}
                 to={item.to}
                 data-menu-item
+                onClick={() => setMenuOpen(false)}
                 className="border-b border-linha py-4 text-h3 font-bold"
                 activeOptions={{ exact: true }}
                 activeProps={{ className: 'text-musgo' }}
