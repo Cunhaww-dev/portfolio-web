@@ -1,21 +1,29 @@
+import type { Text } from '../i18n/locale'
+
 export const profile = {
   name: 'Lucas Fabri',
-  role: 'Desenvolvedor full stack',
-  city: 'São Paulo',
   email: 'dev.cunhaww@gmail.com',
   whatsapp: '5511960549510',
   github: 'https://github.com/Cunhaww-dev',
   linkedin: 'https://www.linkedin.com/in/lucas-cunha-fabri/',
   repo: 'https://github.com/Cunhaww-dev/portfolio-web',
+  resume: {
+    pdf: '/curriculo/lucas-fabri-curriculo.pdf',
+    preview: '/images/curriculo-preview.webp',
+    fileName: 'Lucas-Fabri-Curriculo.pdf',
+    updated: { pt: 'dezembro de 2026', en: 'December 2026' },
+  },
 } as const
 
 export function whatsappLink(message: string) {
   return `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(message)}`
 }
 
-export const stack = [
+const same = (item: string): Text => ({ pt: item, en: item })
+
+export const stack: { label: Text; items: Text[] }[] = [
   {
-    label: 'Uso todo dia',
+    label: { pt: 'Uso todo dia', en: 'I use every day' },
     items: [
       'Node.js',
       'Express',
@@ -24,10 +32,10 @@ export const stack = [
       'Next.js',
       'PostgreSQL',
       'Docker',
-    ],
+    ].map(same),
   },
   {
-    label: 'Já usei em empresa',
+    label: { pt: 'Já usei em empresa', en: 'I have used at work' },
     items: [
       'PHP',
       'C#',
@@ -36,38 +44,66 @@ export const stack = [
       'MySQL',
       'MariaDB',
       'SQL Server',
+    ].map(same),
+  },
+  {
+    label: { pt: 'Estudando agora', en: 'Learning now' },
+    items: [
+      same('AWS (Cloud Practitioner)'),
+      same('Python'),
+      { pt: 'IA com LLMs e RAG', en: 'AI with LLMs and RAG' },
     ],
   },
-  {
-    label: 'Estudando agora',
-    items: ['AWS (Cloud Practitioner)', 'Python', 'IA com LLMs e RAG'],
-  },
-] as const
+]
 
 /** Os dados batem com o currículo de 23/12/2026 */
-export const education = [
+export const education: {
+  title: Text
+  where: string
+  when: Text
+  status?: Text
+}[] = [
   {
-    title: 'Bacharelado em Ciência da Computação',
+    title: {
+      pt: 'Bacharelado em Ciência da Computação',
+      en: "Bachelor's degree in Computer Science",
+    },
     where: 'Universidade São Judas Tadeu',
-    when: '2024 a 2029',
-    status: 'Em andamento',
+    when: { pt: '2024 a 2029', en: '2024 to 2029' },
+    status: { pt: 'Em andamento', en: 'In progress' },
   },
   {
-    title: 'Desenvolvedor Full Stack',
+    title: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
     where: 'Impacta Tecnologia',
-    when: 'fev a out de 2024',
-    status: '',
+    when: { pt: 'fev a out de 2024', en: 'Feb to Oct 2024' },
   },
-] as const
+]
 
-export const courses = [
-  { name: 'Ignite', where: 'Rocketseat', note: 'Concluído' },
-  { name: 'Full Stack', where: 'Rocketseat', note: '' },
-  { name: 'Cloud Practitioner', where: 'AWS Skill Builder', note: 'Estudando' },
-] as const
+export const courses: { name: string; where: string; note?: Text }[] = [
+  {
+    name: 'Ignite',
+    where: 'Rocketseat',
+    note: { pt: 'Concluído', en: 'Completed' },
+  },
+  { name: 'Full Stack', where: 'Rocketseat' },
+  {
+    name: 'Cloud Practitioner',
+    where: 'AWS Skill Builder',
+    note: { pt: 'Estudando', en: 'Studying' },
+  },
+]
 
-export const languages = [
-  { name: 'Português', level: 'Nativo' },
-  { name: 'Inglês', level: 'B2, EF SET 57/100' },
-  { name: 'Italiano', level: 'Básico' },
-] as const
+export const languages: { name: Text; level: Text }[] = [
+  {
+    name: { pt: 'Português', en: 'Portuguese' },
+    level: { pt: 'Nativo', en: 'Native' },
+  },
+  {
+    name: { pt: 'Inglês', en: 'English' },
+    level: same('B2, EF SET 57/100'),
+  },
+  {
+    name: { pt: 'Italiano', en: 'Italian' },
+    level: { pt: 'Básico', en: 'Basic' },
+  },
+]

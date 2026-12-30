@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Check, Copy, Mail } from 'lucide-react'
+import { Check, Copy, FileText, Mail } from 'lucide-react'
 import { useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { ExternalLink } from '../components/external-link'
 import { GitLog } from '../components/git-log'
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from '../components/icons'
 import { DesktopShot } from '../components/site-visuals'
-import { concepts, otherProjects, sites } from '../data/projects'
 import {
   courses,
   education,
@@ -14,6 +14,8 @@ import {
   stack,
   whatsappLink,
 } from '../data/profile'
+import { concepts, kindLabel, otherProjects, sites } from '../data/projects'
+import { useLocale, useT } from '../i18n/locale'
 import { MOTION_OK, ScrollTrigger, SplitText, gsap, useGSAP } from '../lib/gsap'
 import { useContact } from '../lib/modal-context'
 import { useDocumentMeta } from '../lib/use-document-meta'
@@ -25,9 +27,16 @@ export const Route = createFileRoute('/')({
 const vetinfoSite = sites.find((s) => s.slug === 'vetinfo-lp')!
 
 function Home() {
+  const t = useT()
   useDocumentMeta(
-    'Lucas Fabri | Desenvolvedor full stack',
-    'Desenvolvedor full stack em São Paulo. Construo o VetInfo, um prontuário digital para veterinários, e faço sites para pequenos negócios.',
+    t(
+      'Lucas Fabri | Desenvolvedor full stack',
+      'Lucas Fabri | Full stack developer',
+    ),
+    t(
+      'Desenvolvedor full stack em São Paulo. Construo o VetInfo, um prontuário digital para veterinários, e faço sites para pequenos negócios.',
+      'Full stack developer in São Paulo. I build VetInfo, a digital medical record for vets, and I make websites for small businesses.',
+    ),
   )
   const scopeRef = useRef<HTMLDivElement>(null)
 
@@ -121,10 +130,14 @@ function Home() {
             aria-labelledby="trajetoria-title"
             className="pt-16 pb-10 md:pt-24"
           >
-            <SectionTitle id="trajetoria-title">Trajetória</SectionTitle>
+            <SectionTitle id="trajetoria-title">
+              {t('Trajetória', 'Journey')}
+            </SectionTitle>
             <p className="mt-4 max-w-[52ch] text-lead text-grafite-2">
-              Lida como um git log: o mais recente fica em cima. Cada cor é uma
-              branch.
+              {t(
+                'Lida como um git log: o mais recente fica em cima. Cada cor é uma branch.',
+                'Read it like a git log: the newest is on top. Each color is a branch.',
+              )}
             </p>
           </section>
         </div>
@@ -137,13 +150,7 @@ function Home() {
   )
 }
 
-function SectionTitle({
-  id,
-  children,
-}: {
-  id: string
-  children: React.ReactNode
-}) {
+function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2 id={id} className="relative text-h2 font-extrabold">
       <span aria-hidden="true" data-section className="rail-node" />
@@ -152,7 +159,13 @@ function SectionTitle({
   )
 }
 
+const iconLink =
+  'grid size-11 place-items-center rounded-full border border-linha text-grafite hover:border-grafite'
+
 function Hero() {
+  const t = useT()
+  const { openResume } = useContact()
+
   return (
     <section aria-labelledby="hero-title" className="relative pb-16 md:pb-28">
       <span aria-hidden="true" className="rail-node is-reached top-0.5" />
@@ -162,7 +175,10 @@ function Hero() {
         className="flex flex-wrap items-center gap-x-3 gap-y-1 text-grafite-2"
       >
         <span className="ref bg-marca text-grafite">HEAD</span>
-        Desenvolvedor full stack em São Paulo
+        {t(
+          'Desenvolvedor full stack em São Paulo',
+          'Full stack developer in São Paulo',
+        )}
       </p>
 
       <div className="mt-6 flex items-end justify-between gap-5 md:mt-8 md:grid md:grid-cols-[1fr_auto] md:gap-12">
@@ -175,7 +191,10 @@ function Hero() {
           src="/images/lucas-480.webp"
           width={480}
           height={600}
-          alt="Foto do Lucas Fabri, de óculos e camisa azul clara"
+          alt={t(
+            'Foto do Lucas Fabri, de óculos e camisa azul clara',
+            'Photo of Lucas Fabri, wearing glasses and a light blue shirt',
+          )}
           className="mb-2 aspect-[4/5] w-[5.5rem] shrink-0 rounded-2xl bg-papel-2 object-cover sm:w-32 md:mb-3 md:w-56 lg:w-64"
           fetchPriority="high"
         />
@@ -185,16 +204,18 @@ function Hero() {
         data-hero-fade
         className="mt-8 max-w-[34ch] text-lead md:mt-10 md:max-w-[40ch]"
       >
-        Construo o VetInfo, um prontuário digital para veterinários, e faço
-        sites para pequenos negócios.
+        {t(
+          'Construo o VetInfo, um prontuário digital para veterinários, e faço sites para pequenos negócios.',
+          'I build VetInfo, a digital medical record for vets, and I make websites for small businesses.',
+        )}
       </p>
 
       <div data-hero-fade className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Link to="/vetinfo" className="btn btn-primary">
-          Conhecer o VetInfo
+          {t('Conhecer o VetInfo', 'See VetInfo')}
         </Link>
         <Link to="/sites" className="btn btn-ghost">
-          Quero um site
+          {t('Quero um site', 'I want a website')}
         </Link>
       </div>
 
@@ -203,14 +224,30 @@ function Hero() {
         className="mt-10 flex flex-col gap-4 border-t border-linha pt-6 text-grafite-2 sm:flex-row sm:items-center sm:justify-between"
       >
         <p className="max-w-[46ch]">
-          Hoje trabalho na Onlog Express, com sistemas de logística em produção.
+          {t(
+            'Hoje trabalho na Onlog Express, com sistemas de logística em produção.',
+            'Today I work at Onlog Express, on logistics systems in production.',
+          )}
         </p>
-        <ul className="flex gap-2" aria-label="Perfis">
+        <ul
+          className="flex flex-wrap items-center gap-2"
+          aria-label={t('Perfis e currículo', 'Profiles and resume')}
+        >
+          <li>
+            <button
+              type="button"
+              onClick={openResume}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-linha px-4 font-semibold text-grafite hover:border-grafite"
+            >
+              <FileText size={18} aria-hidden="true" />
+              {t('Currículo', 'Resume')}
+            </button>
+          </li>
           <li>
             <ExternalLink
               href={profile.github}
               aria-label="GitHub"
-              className="grid size-11 place-items-center rounded-full border border-linha text-grafite hover:border-grafite"
+              className={iconLink}
             >
               <GitHubIcon />
             </ExternalLink>
@@ -219,7 +256,7 @@ function Hero() {
             <ExternalLink
               href={profile.linkedin}
               aria-label="LinkedIn"
-              className="grid size-11 place-items-center rounded-full border border-linha text-grafite hover:border-grafite"
+              className={iconLink}
             >
               <LinkedInIcon />
             </ExternalLink>
@@ -228,7 +265,7 @@ function Hero() {
             <a
               href={`mailto:${profile.email}`}
               aria-label={`E-mail: ${profile.email}`}
-              className="grid size-11 place-items-center rounded-full border border-linha text-grafite hover:border-grafite"
+              className={iconLink}
             >
               <Mail size={20} aria-hidden="true" />
             </a>
@@ -240,22 +277,35 @@ function Hero() {
 }
 
 function VetInfoSection() {
+  const t = useT()
   const facts = [
     {
       term: 'Back-end',
-      text: 'Node.js, Express 5, TypeScript, Prisma 7 e PostgreSQL. DDD e Clean Architecture por módulo.',
+      text: t(
+        'Node.js, Express 5, TypeScript, Prisma 7 e PostgreSQL. DDD e Clean Architecture por módulo.',
+        'Node.js, Express 5, TypeScript, Prisma 7 and PostgreSQL. DDD and Clean Architecture per module.',
+      ),
     },
     {
-      term: 'Qualidade',
-      text: '38 arquivos de teste com Vitest, 12 deles de integração com Postgres. CI no GitHub Actions em cada pull request.',
+      term: t('Qualidade', 'Quality'),
+      text: t(
+        '38 arquivos de teste com Vitest, 12 deles de integração com Postgres. CI no GitHub Actions em cada pull request.',
+        '38 test files with Vitest, 12 of them integration tests with Postgres. CI on GitHub Actions for every pull request.',
+      ),
     },
     {
-      term: 'IA',
-      text: 'Um serviço em Python, com arquitetura hexagonal, para responder dúvidas com base em bulas e sempre citar a fonte. Ainda sem LLM.',
+      term: t('IA', 'AI'),
+      text: t(
+        'Um serviço em Python, com arquitetura hexagonal, para responder dúvidas com base em bulas e sempre citar a fonte. Ainda sem LLM.',
+        'A Python service, with hexagonal architecture, to answer questions from drug leaflets and always cite the source. No LLM yet.',
+      ),
     },
     {
       term: 'Infra',
-      text: 'Uma VPS que eu configurei, com Docker, Nginx, Cloudflare e backup diário criptografado. Pronta para o deploy.',
+      text: t(
+        'Uma VPS que eu configurei, com Docker, Nginx, Cloudflare e backup diário criptografado. Pronta para o deploy.',
+        'A VPS I set up, with Docker, Nginx, Cloudflare and daily encrypted backups. Ready for the deploy.',
+      ),
     },
   ]
 
@@ -267,8 +317,10 @@ function VetInfoSection() {
     >
       <SectionTitle id="vetinfo-title">VetInfo</SectionTitle>
       <p className="mt-4 max-w-[50ch] text-lead text-grafite-2">
-        O meu projeto principal. Um prontuário clínico digital para veterinários
-        autônomos e estudantes. Eu cuido do produto, da arquitetura e da infra.
+        {t(
+          'O meu projeto principal. Um prontuário clínico digital para veterinários autônomos e estudantes. Eu cuido do produto, da arquitetura e da infra.',
+          'My main project. A digital medical record for independent vets and vet students. I take care of the product, the architecture and the infrastructure.',
+        )}
       </p>
 
       <div className="on-dark mt-10 overflow-hidden rounded-[1.75rem] bg-musgo text-papel">
@@ -284,7 +336,7 @@ function VetInfoSection() {
             </dl>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-auto md:pt-8">
               <Link to="/vetinfo" className="btn btn-claro">
-                Ler o case completo
+                {t('Ler o case completo', 'Read the full case study')}
               </Link>
               <ExternalLink
                 href="https://www.vetinfo.com.br"
@@ -305,7 +357,10 @@ function VetInfoSection() {
               />
             </div>
             <figcaption className="mt-3 text-small text-papel/75">
-              A landing page do VetInfo, no ar com lista de espera.
+              {t(
+                'A landing page do VetInfo, no ar com lista de espera.',
+                'The VetInfo landing page, live with a waitlist.',
+              )}
             </figcaption>
           </figure>
         </div>
@@ -315,6 +370,7 @@ function VetInfoSection() {
 }
 
 function SitesSection() {
+  const t = useT()
   const [lins, ...rest] = sites
   const items = [...rest.filter((s) => s.slug !== 'vetinfo-lp'), ...concepts]
 
@@ -324,19 +380,23 @@ function SitesSection() {
       aria-labelledby="sites-title"
       className="py-16 md:py-24"
     >
-      <SectionTitle id="sites-title">Sites para pequenos negócios</SectionTitle>
+      <SectionTitle id="sites-title">
+        {t('Sites para pequenos negócios', 'Websites for small businesses')}
+      </SectionTitle>
       <p className="mt-4 max-w-[50ch] text-lead text-grafite-2">
-        Landing pages e sites institucionais que carregam rápido, funcionam bem
-        no celular e levam o cliente direto para o WhatsApp.
+        {t(
+          'Landing pages e sites institucionais que carregam rápido, funcionam bem no celular e levam o cliente direto para o WhatsApp.',
+          'Landing pages and company websites that load fast, work well on phones and take customers straight to WhatsApp.',
+        )}
       </p>
 
       <article className="mt-10 grid gap-6 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-10">
         <DesktopShot site={lins} sizes="(min-width: 768px) 55vw, 90vw" />
         <div>
-          <span className="tipo">{lins.kind}</span>
+          <span className="tipo">{t(kindLabel[lins.kind])}</span>
           <h3 className="mt-3 text-h3 font-bold">{lins.name}</h3>
-          <p className="mt-2 text-grafite-2">{lins.summary}</p>
-          <p className="mt-2 text-grafite-2">{lins.story}</p>
+          <p className="mt-2 text-grafite-2">{t(lins.summary)}</p>
+          <p className="mt-2 text-grafite-2">{t(lins.story)}</p>
           <ExternalLink
             href={lins.url}
             className="link-marca mt-4 inline-flex items-center gap-1 font-semibold"
@@ -347,20 +407,22 @@ function SitesSection() {
         </div>
       </article>
 
-      <div className="mt-14 grid gap-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+      <div
+        className={`mt-14 grid gap-12 sm:grid-cols-2 sm:gap-8 ${items.length > 2 ? 'lg:grid-cols-3' : ''}`}
+      >
         {items.map((site) => (
           <article key={site.slug}>
             <DesktopShot site={site} sizes="(min-width: 640px) 40vw, 90vw" />
             <div className="mt-5">
-              <span className="tipo">{site.kind}</span>
+              <span className="tipo">{t(kindLabel[site.kind])}</span>
               <h3 className="mt-3 text-h3 font-bold">{site.name}</h3>
-              <p className="mt-2 text-grafite-2">{site.summary}</p>
-              {site.kind === 'Conceito' ? (
+              <p className="mt-2 text-grafite-2">{t(site.summary)}</p>
+              {site.kind === 'concept' ? (
                 <a
                   href={site.url}
                   className="link-marca mt-4 inline-block font-semibold"
                 >
-                  Ver o site conceito
+                  {t('Ver o site conceito', 'See the concept site')}
                 </a>
               ) : (
                 <ExternalLink
@@ -378,16 +440,19 @@ function SitesSection() {
 
       <div className="mt-12 flex flex-col gap-3 sm:flex-row">
         <Link to="/sites" className="btn btn-primary">
-          Ver como eu faço cada site
+          {t('Ver como eu faço cada site', 'See how I build each site')}
         </Link>
         <ExternalLink
           href={whatsappLink(
-            'Oi, Lucas! Quero um orçamento de site para o meu negócio.',
+            t(
+              'Oi, Lucas! Quero um orçamento de site para o meu negócio.',
+              'Hi Lucas! I would like a quote for a website for my business.',
+            ),
           )}
           className="btn btn-ghost"
         >
           <WhatsAppIcon size={18} />
-          Pedir um orçamento
+          {t('Pedir um orçamento', 'Ask for a quote')}
         </ExternalLink>
       </div>
     </section>
@@ -395,34 +460,41 @@ function SitesSection() {
 }
 
 function OtherProjectsSection() {
+  const t = useT()
+  const { locale } = useLocale()
   return (
     <section
       id="projetos"
       aria-labelledby="projetos-title"
       className="py-16 md:py-24"
     >
-      <SectionTitle id="projetos-title">Outros projetos</SectionTitle>
+      <SectionTitle id="projetos-title">
+        {t('Outros projetos', 'Other projects')}
+      </SectionTitle>
       <p className="mt-4 max-w-[50ch] text-lead text-grafite-2">
-        Back-end no trabalho e nos estudos: dados em produção, cache, rede e
-        segurança.
+        {t(
+          'Back-end no trabalho e nos estudos: dados em produção, cache, rede e segurança.',
+          'Back-end at work and in my studies: production data, caching, networking and security.',
+        )}
       </p>
 
       <ul className="mt-10 border-b border-linha">
         {otherProjects.map((project) => (
           <li
-            key={project.name}
+            key={project.name.pt}
             className="grid gap-3 border-t border-linha py-7 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] md:gap-10"
           >
             <div>
-              <h3 className="text-h3 font-bold">{project.name}</h3>
+              <h3 className="text-h3 font-bold">{t(project.name)}</h3>
               <p className="mt-1 text-small text-grafite-2">
-                {project.context}
+                {t(project.context)}
               </p>
             </div>
             <div>
-              <p className="max-w-[60ch]">{project.body}</p>
+              <p className="max-w-[60ch]">{t(project.body)}</p>
               <p className="mt-3 text-small text-grafite-2">
-                Feito com {formatList(project.stack)}
+                {t('Feito com', 'Built with')}{' '}
+                {formatList(project.stack, locale === 'pt' ? 'e' : 'and')}
               </p>
             </div>
             <div className="md:text-right">
@@ -432,10 +504,12 @@ function OtherProjectsSection() {
                   className="link-marca inline-flex items-center gap-1.5 font-semibold whitespace-nowrap"
                 >
                   <GitHubIcon size={16} />
-                  {project.hrefLabel}
+                  {t('Ver o código', 'See the code')}
                 </ExternalLink>
               ) : (
-                <p className="text-small text-grafite-2">{project.note}</p>
+                project.note && (
+                  <p className="text-small text-grafite-2">{t(project.note)}</p>
+                )
               )}
             </div>
           </li>
@@ -446,25 +520,28 @@ function OtherProjectsSection() {
 }
 
 function ToolsSection() {
+  const t = useT()
   return (
     <section
       id="ferramentas"
       aria-labelledby="ferramentas-title"
       className="py-16 md:py-24"
     >
-      <SectionTitle id="ferramentas-title">Ferramentas</SectionTitle>
+      <SectionTitle id="ferramentas-title">
+        {t('Ferramentas', 'Tools')}
+      </SectionTitle>
 
       <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
         {stack.map((group) => (
-          <div key={group.label}>
-            <h3 className="font-bold">{group.label}</h3>
+          <div key={group.label.pt}>
+            <h3 className="font-bold">{t(group.label)}</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {group.items.map((item) => (
                 <li
-                  key={item}
+                  key={item.pt}
                   className="rounded-full border border-linha bg-papel px-3 py-1 text-small font-medium"
                 >
-                  {item}
+                  {t(item)}
                 </li>
               ))}
             </ul>
@@ -476,26 +553,29 @@ function ToolsSection() {
 }
 
 function EducationSection() {
+  const t = useT()
   return (
     <section
       id="formacao"
       aria-labelledby="formacao-title"
       className="py-16 md:py-24"
     >
-      <SectionTitle id="formacao-title">Formação</SectionTitle>
+      <SectionTitle id="formacao-title">
+        {t('Formação', 'Education')}
+      </SectionTitle>
 
       <ul className="mt-10 grid gap-8 md:grid-cols-2 md:gap-8">
         {education.map((item) => (
-          <li key={item.title} className="border-t-2 border-grafite pt-5">
+          <li key={item.title.pt} className="border-t-2 border-grafite pt-5">
             <p className="flex min-h-7 flex-wrap items-center gap-x-3 gap-y-2 text-small text-grafite-2">
-              <span className="font-semibold tabular-nums">{item.when}</span>
+              <span className="font-semibold tabular-nums">{t(item.when)}</span>
               {item.status && (
                 <span className="rounded-full bg-marca px-2.5 py-0.5 font-semibold text-grafite">
-                  {item.status}
+                  {t(item.status)}
                 </span>
               )}
             </p>
-            <h3 className="mt-3 text-h3 font-bold">{item.title}</h3>
+            <h3 className="mt-3 text-h3 font-bold">{t(item.title)}</h3>
             <p className="mt-1 text-grafite-2">{item.where}</p>
           </li>
         ))}
@@ -503,7 +583,7 @@ function EducationSection() {
 
       <div className="mt-12 grid gap-10 rounded-[1.75rem] bg-papel-2 p-6 sm:grid-cols-2 md:p-8">
         <div>
-          <h3 className="font-bold">Cursos</h3>
+          <h3 className="font-bold">{t('Cursos', 'Courses')}</h3>
           <ul className="mt-4 grid gap-3">
             {courses.map((course) => (
               <li
@@ -516,7 +596,7 @@ function EducationSection() {
                 </span>
                 {course.note && (
                   <span className="shrink-0 text-small text-grafite-2">
-                    {course.note}
+                    {t(course.note)}
                   </span>
                 )}
               </li>
@@ -524,16 +604,16 @@ function EducationSection() {
           </ul>
         </div>
         <div>
-          <h3 className="font-bold">Idiomas</h3>
+          <h3 className="font-bold">{t('Idiomas', 'Languages')}</h3>
           <ul className="mt-4 grid gap-3">
             {languages.map((lang) => (
               <li
-                key={lang.name}
+                key={lang.name.pt}
                 className="flex items-baseline justify-between gap-4 border-b border-linha pb-3 last:border-b-0 last:pb-0"
               >
-                <span className="font-semibold">{lang.name}</span>
+                <span className="font-semibold">{t(lang.name)}</span>
                 <span className="shrink-0 text-small text-grafite-2">
-                  {lang.level}
+                  {t(lang.level)}
                 </span>
               </li>
             ))}
@@ -545,7 +625,8 @@ function EducationSection() {
 }
 
 function ContactSection() {
-  const { openContact } = useContact()
+  const t = useT()
+  const { openContact, openResume } = useContact()
   const [copied, setCopied] = useState(false)
 
   async function copyEmail() {
@@ -566,15 +647,19 @@ function ContactSection() {
     >
       <div className="shell">
         <h2 id="contato-title" className="text-h1 font-extrabold">
-          Vamos conversar
+          {t('Vamos conversar', 'Let’s talk')}
         </h2>
 
         <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
           <div className="border-t border-papel/20 pt-6">
-            <h3 className="text-h3 font-bold">Trabalho e código</h3>
+            <h3 className="text-h3 font-bold">
+              {t('Trabalho e código', 'Work and code')}
+            </h3>
             <p className="mt-3 max-w-[44ch] text-papel/80">
-              Para falar de uma vaga, de um projeto ou trocar uma ideia sobre
-              back-end. O jeito mais rápido é o e-mail.
+              {t(
+                'Para falar de uma vaga, de um projeto ou trocar uma ideia sobre back-end. O jeito mais rápido é o e-mail.',
+                'To talk about a job, a project or just back-end ideas. Email is the fastest way.',
+              )}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
@@ -590,10 +675,18 @@ function ContactSection() {
                 {profile.email}
               </button>
               <span role="status" className="text-small text-marca">
-                {copied ? 'E-mail copiado' : ''}
+                {copied ? t('E-mail copiado', 'Email copied') : ''}
               </span>
             </div>
             <div className="mt-3 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={openResume}
+                className="btn btn-borda-clara"
+              >
+                <FileText size={18} aria-hidden="true" />
+                {t('Ver currículo', 'View resume')}
+              </button>
               <ExternalLink
                 href={profile.linkedin}
                 className="btn btn-borda-clara"
@@ -612,27 +705,34 @@ function ContactSection() {
           </div>
 
           <div className="border-t border-papel/20 pt-6">
-            <h3 className="text-h3 font-bold">Um site para o seu negócio</h3>
+            <h3 className="text-h3 font-bold">
+              {t('Um site para o seu negócio', 'A website for your business')}
+            </h3>
             <p className="mt-3 max-w-[44ch] text-papel/80">
-              Me conte o que você vende e para quem. Eu respondo com uma ideia
-              de site e um orçamento.
+              {t(
+                'Me conte o que você vende e para quem. Eu respondo com uma ideia de site e um orçamento.',
+                'Tell me what you sell and to whom. I will reply with a website idea and a quote.',
+              )}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <ExternalLink
                 href={whatsappLink(
-                  'Oi, Lucas! Quero um site para o meu negócio.',
+                  t(
+                    'Oi, Lucas! Quero um site para o meu negócio.',
+                    'Hi Lucas! I want a website for my business.',
+                  ),
                 )}
                 className="btn btn-whats"
               >
                 <WhatsAppIcon size={18} />
-                Chamar no WhatsApp
+                {t('Chamar no WhatsApp', 'Message me on WhatsApp')}
               </ExternalLink>
               <button
                 type="button"
                 onClick={() => openContact('site')}
                 className="btn btn-borda-clara"
               >
-                Mandar mensagem
+                {t('Mandar mensagem', 'Send a message')}
               </button>
             </div>
           </div>
@@ -642,7 +742,7 @@ function ContactSection() {
   )
 }
 
-function formatList(items: readonly string[]) {
+function formatList(items: readonly string[], and: string) {
   if (items.length < 2) return items.join('')
-  return `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`
+  return `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`
 }

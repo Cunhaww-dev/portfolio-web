@@ -20,6 +20,7 @@ import {
   status,
   timeline,
 } from '../data/vetinfo'
+import { formatMonth, useLocale, useT } from '../i18n/locale'
 import { MOTION_OK, SplitText, gsap, useGSAP } from '../lib/gsap'
 import { useContact } from '../lib/modal-context'
 import { useDocumentMeta } from '../lib/use-document-meta'
@@ -31,6 +32,8 @@ export const Route = createFileRoute('/vetinfo')({
 const lp = sites.find((s) => s.slug === 'vetinfo-lp')!
 
 function VetInfoPage() {
+  const t = useT()
+  const { locale } = useLocale()
   useDocumentMeta(
     'VetInfo: o case | Lucas Fabri',
     'Como eu construo o VetInfo, um prontuário digital para veterinários: DDD e Clean Architecture em Node.js, testes, CI, IA em Python e infra própria.',
@@ -122,11 +125,11 @@ function VetInfoPage() {
       <CaseSection id="diferenciais" title="O que ele tem de diferente">
         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {differentials.map((item) => (
-            <li key={item.title} className="border-t-2 border-grafite pt-4">
+            <li key={item.title.pt} className="border-t-2 border-grafite pt-4">
               <h3 className="text-[1.125rem] font-bold leading-snug">
-                {item.title}
+                {t(item.title)}
               </h3>
-              <p className="mt-2 text-grafite-2">{item.text}</p>
+              <p className="mt-2 text-grafite-2">{t(item.text)}</p>
             </li>
           ))}
         </ul>
@@ -143,11 +146,11 @@ function VetInfoPage() {
         <dl className="mt-12 border-b border-linha">
           {facts.map((fact) => (
             <div
-              key={fact.label}
+              key={fact.label.pt}
               className="grid gap-1 border-t border-linha py-4 sm:grid-cols-[13rem_1fr] sm:gap-6"
             >
-              <dt className="font-semibold">{fact.label}</dt>
-              <dd className="text-grafite-2">{fact.value}</dd>
+              <dt className="font-semibold">{t(fact.label)}</dt>
+              <dd className="text-grafite-2">{t(fact.value)}</dd>
             </div>
           ))}
         </dl>
@@ -158,7 +161,7 @@ function VetInfoPage() {
           orquestra e o Prisma, o Express e o Zod ficam na infra.
         </p>
         <pre className="mt-6 overflow-x-auto rounded-2xl border border-linha bg-papel-2 p-5 font-mono text-[0.8125rem] leading-[1.75] text-grafite">
-          {moduleTree}
+          {t(moduleTree)}
         </pre>
 
         <h3 className="mt-14 text-h3 font-bold">Registrar um atendimento</h3>
@@ -181,22 +184,22 @@ function VetInfoPage() {
         </p>
         <ol className="mt-10 grid gap-12">
           {decisions.map((d) => (
-            <li key={d.title}>
-              <h3 className="text-h3 font-bold">{d.title}</h3>
+            <li key={d.title.pt}>
+              <h3 className="text-h3 font-bold">{t(d.title)}</h3>
               <dl className="mt-4 grid gap-4">
                 <div>
                   <dt className="text-small font-bold text-musgo">Contexto</dt>
-                  <dd className="mt-1 text-grafite-2">{d.context}</dd>
+                  <dd className="mt-1 text-grafite-2">{t(d.context)}</dd>
                 </div>
                 <div>
                   <dt className="text-small font-bold text-musgo">Decisão</dt>
-                  <dd className="mt-1">{d.decision}</dd>
+                  <dd className="mt-1">{t(d.decision)}</dd>
                 </div>
                 <div>
                   <dt className="text-small font-bold text-musgo">
                     Custo aceito
                   </dt>
-                  <dd className="mt-1 text-grafite-2">{d.cost}</dd>
+                  <dd className="mt-1 text-grafite-2">{t(d.cost)}</dd>
                 </div>
               </dl>
             </li>
@@ -244,10 +247,10 @@ function VetInfoPage() {
         <ul className="mt-8 grid gap-3">
           {iaRules.map((rule) => (
             <li
-              key={rule}
+              key={rule.pt}
               className="rounded-xl border border-linha bg-papel-2 px-5 py-4 text-[1.0625rem] font-semibold"
             >
-              {rule}
+              {t(rule)}
             </li>
           ))}
         </ul>
@@ -269,7 +272,7 @@ function VetInfoPage() {
         </p>
         <ul className="mt-8 grid gap-4">
           {infra.map((item) => (
-            <Bullet key={item}>{item}</Bullet>
+            <Bullet key={item.pt}>{t(item)}</Bullet>
           ))}
         </ul>
       </CaseSection>
@@ -277,15 +280,15 @@ function VetInfoPage() {
       <CaseSection id="linha-do-tempo" title="Linha do tempo">
         <ol className="relative grid gap-7 border-l-2 border-linha pl-6">
           {timeline.map((item) => (
-            <li key={item.date} className="relative">
+            <li key={item.month} className="relative">
               <span
                 aria-hidden="true"
                 className="absolute top-1.5 -left-[calc(1.5rem+7px)] size-3 rounded-full bg-musgo"
               />
               <p className="text-small font-semibold text-grafite-2">
-                {item.date}
+                {formatMonth(item.month, locale)}
               </p>
-              <p className="mt-1">{item.text}</p>
+              <p className="mt-1">{t(item.text)}</p>
             </li>
           ))}
           <li className="relative">
@@ -331,7 +334,9 @@ function VetInfoPage() {
                     <GitHubIcon size={18} />
                     {repo.name}
                   </span>
-                  <span className="mt-1 block text-grafite-2">{repo.text}</span>
+                  <span className="mt-1 block text-grafite-2">
+                    {t(repo.text)}
+                  </span>
                 </span>
                 <span className="link-marca shrink-0 font-semibold">Abrir</span>
               </ExternalLink>
@@ -346,6 +351,7 @@ function VetInfoPage() {
 }
 
 function Hero() {
+  const t = useT()
   return (
     <section className="shell pt-28 pb-16 md:pt-40 md:pb-24">
       <p data-fade className="flex flex-wrap items-center gap-3">
@@ -374,15 +380,15 @@ function Hero() {
       <div className="mt-14 grid grid-cols-1 gap-10 md:mt-20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-center md:gap-14">
         <dl data-fade className="grid gap-0 border-b border-linha">
           {status.map((s) => (
-            <div key={s.label} className="border-t border-linha py-4">
+            <div key={s.label.pt} className="border-t border-linha py-4">
               <dt className="flex items-center gap-2 font-bold">
                 <span
                   aria-hidden="true"
                   className={`size-2.5 rounded-full ${s.tone === 'ok' ? 'bg-musgo' : 'bg-marca ring-2 ring-grafite/70'}`}
                 />
-                {s.label}
+                {t(s.label)}
               </dt>
-              <dd className="mt-1 text-grafite-2">{s.text}</dd>
+              <dd className="mt-1 text-grafite-2">{t(s.text)}</dd>
             </div>
           ))}
         </dl>

@@ -1,45 +1,22 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Check, X } from 'lucide-react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { profile } from '../data/profile'
+import { useT } from '../i18n/locale'
+import type { Text } from '../i18n/locale'
 import { gsap } from '../lib/gsap'
 import { useLenis } from '../lib/smooth-scroll'
 import { formatPhoneBR } from '../utils/phone'
 
-export const topics = {
-  vaga: 'Vaga ou proposta de trabalho',
-  site: 'Site para o meu negócio',
-  outro: 'Outro assunto',
-} as const
+export type Topic = 'vaga' | 'site' | 'outro'
 
-export type Topic = keyof typeof topics
-
-const schema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(3, 'Escreva o seu nome, com pelo menos 3 letras.'),
-  email: z
-    .string()
-    .trim()
-    .email('Confira o e-mail. Ele precisa ter @ e domínio.'),
-  phone: z
-    .string()
-    .trim()
-    .refine(
-      (v) => v === '' || [10, 11].includes(v.replace(/\D/g, '').length),
-      'O telefone precisa ter DDD e 8 ou 9 dígitos.',
-    ),
-  topic: z.enum(['vaga', 'site', 'outro']),
-  message: z
-    .string()
-    .trim()
-    .min(10, 'Conte um pouco mais. A mensagem precisa de 10 letras ou mais.'),
-})
-
-type FormValues = z.infer<typeof schema>
+const topics: Record<Topic, Text> = {
+  vaga: { pt: 'Vaga ou proposta de trabalho', en: 'A job or work proposal' },
+  site: { pt: 'Site para o meu negócio', en: 'A website for my business' },
+  outro: { pt: 'Outro assunto', en: 'Something else' },
+}
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xpwvlkqb'
 
@@ -50,11 +27,62 @@ type Props = {
 }
 
 export function ContactDialog({ open, topic, onClose }: Props) {
+  const t = useT()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const lenis = useLenis()
   const [status, setStatus] = useState<'idle' | 'sent' | 'error'>('idle')
+
+  // As mensagens de erro seguem o idioma escolhido
+  const schema = useMemo(
+    () =>
+      z.object({
+        name: z
+          .string()
+          .trim()
+          .min(
+            3,
+            t(
+              'Escreva o seu nome, com pelo menos 3 letras.',
+              'Write your name, with at least 3 letters.',
+            ),
+          ),
+        email: z
+          .string()
+          .trim()
+          .email(
+            t(
+              'Confira o e-mail. Ele precisa ter @ e domínio.',
+              'Check the email. It needs an @ and a domain.',
+            ),
+          ),
+        phone: z
+          .string()
+          .trim()
+          .refine(
+            (v) => v === '' || [10, 11].includes(v.replace(/\D/g, '').length),
+            t(
+              'O telefone precisa ter DDD e 8 ou 9 dígitos.',
+              'The phone needs an area code and 8 or 9 digits.',
+            ),
+          ),
+        topic: z.enum(['vaga', 'site', 'outro']),
+        message: z
+          .string()
+          .trim()
+          .min(
+            10,
+            t(
+              'Conte um pouco mais. A mensagem precisa de 10 letras ou mais.',
+              'Tell me a bit more. The message needs 10 letters or more.',
+            ),
+          ),
+      }),
+    [t],
+  )
+
+  type FormValues = z.infer<typeof schema>
 
   const {
     register,
@@ -113,10 +141,10 @@ export function ContactDialog({ open, topic, onClose }: Props) {
           name: data.name,
           email: data.email,
           phone: data.phone.replace(/\D/g, ''),
-          topic: topics[data.topic],
+          topic: topics[data.topic].pt,
           message: data.message,
           _replyto: data.email,
-          _subject: `Contato pelo portfólio: ${topics[data.topic]}`,
+          _subject: `Contato pelo portfólio: ${topics[data.topic].pt}`,
         }),
       })
       if (!res.ok) throw new Error(`Formspree respondeu ${res.status}`)
@@ -153,7 +181,7 @@ export function ContactDialog({ open, topic, onClose }: Props) {
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id={titleId} className="text-h3 font-bold">
-            Mandar uma mensagem
+            {t('Mandar uma mensagem', 'Send a message')}
           </h2>
           <button
             type="button"
@@ -161,7 +189,7 @@ export function ContactDialog({ open, topic, onClose }: Props) {
             className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-papel-2"
           >
             <X size={22} aria-hidden="true" />
-            <span className="sr-only">Fechar</span>
+            <span className="sr-only">{t('Fechar', 'Close')}</span>
           </button>
         </div>
 
@@ -173,17 +201,21 @@ export function ContactDialog({ open, topic, onClose }: Props) {
             <span className="grid size-12 place-items-center rounded-full bg-musgo text-papel">
               <Check size={24} aria-hidden="true" />
             </span>
-            <p className="mt-5 text-lead font-semibold">Mensagem enviada.</p>
+            <p className="mt-5 text-lead font-semibold">
+              {t('Mensagem enviada.', 'Message sent.')}
+            </p>
             <p className="mt-2 text-grafite-2">
-              Eu respondo no e-mail que você deixou. Se for urgente, me chame no
-              WhatsApp.
+              {t(
+                'Eu respondo no e-mail que você deixou. Se for urgente, me chame no WhatsApp.',
+                'I will reply to the email you left. If it is urgent, message me on WhatsApp.',
+              )}
             </p>
             <button
               type="button"
               onClick={onClose}
               className="btn btn-primary mt-8 self-start"
             >
-              Fechar
+              {t('Fechar', 'Close')}
             </button>
           </div>
         ) : (
@@ -194,12 +226,12 @@ export function ContactDialog({ open, topic, onClose }: Props) {
           >
             <div>
               <label htmlFor="c-topic" className={label}>
-                Assunto
+                {t('Assunto', 'Subject')}
               </label>
               <select id="c-topic" {...register('topic')} className={field}>
-                {Object.entries(topics).map(([value, text]) => (
+                {(Object.keys(topics) as Topic[]).map((value) => (
                   <option key={value} value={value}>
-                    {text}
+                    {t(topics[value])}
                   </option>
                 ))}
               </select>
@@ -207,7 +239,7 @@ export function ContactDialog({ open, topic, onClose }: Props) {
 
             <div>
               <label htmlFor="c-name" className={label}>
-                Nome
+                {t('Nome', 'Name')}
               </label>
               <input
                 id="c-name"
@@ -233,7 +265,7 @@ export function ContactDialog({ open, topic, onClose }: Props) {
                 type="email"
                 inputMode="email"
                 autoComplete="email"
-                placeholder="voce@empresa.com.br"
+                placeholder={t('voce@empresa.com.br', 'you@company.com')}
                 {...register('email')}
                 aria-invalid={errors.email ? true : undefined}
                 aria-describedby={errors.email ? 'c-email-error' : undefined}
@@ -249,7 +281,9 @@ export function ContactDialog({ open, topic, onClose }: Props) {
             <div>
               <label htmlFor="c-phone" className={label}>
                 WhatsApp{' '}
-                <span className="font-normal text-grafite-2">(opcional)</span>
+                <span className="font-normal text-grafite-2">
+                  {t('(opcional)', '(optional)')}
+                </span>
               </label>
               <Controller
                 control={control}
@@ -285,7 +319,7 @@ export function ContactDialog({ open, topic, onClose }: Props) {
 
             <div>
               <label htmlFor="c-message" className={label}>
-                Mensagem
+                {t('Mensagem', 'Message')}
               </label>
               <textarea
                 id="c-message"
@@ -309,7 +343,10 @@ export function ContactDialog({ open, topic, onClose }: Props) {
                 role="alert"
                 className="rounded-xl bg-red-50 p-4 text-small text-red-900"
               >
-                A mensagem não foi enviada. Tente de novo ou escreva direto para{' '}
+                {t(
+                  'A mensagem não foi enviada. Tente de novo ou escreva direto para',
+                  'The message was not sent. Try again or write directly to',
+                )}{' '}
                 <a
                   href={`mailto:${profile.email}`}
                   className="font-semibold underline"
@@ -325,7 +362,9 @@ export function ContactDialog({ open, topic, onClose }: Props) {
               disabled={isSubmitting}
               className="btn btn-primary mt-1 w-full disabled:cursor-progress disabled:opacity-70 sm:w-auto sm:self-start"
             >
-              {isSubmitting ? 'Enviando a mensagem' : 'Enviar mensagem'}
+              {isSubmitting
+                ? t('Enviando a mensagem', 'Sending the message')
+                : t('Enviar mensagem', 'Send message')}
             </button>
           </form>
         )}

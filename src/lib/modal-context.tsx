@@ -10,6 +10,7 @@ import {
 import type { ReactNode } from 'react'
 import type { Topic } from '../components/contact-dialog'
 import { ContactFallback } from '../components/contact-fallback'
+import { ResumeDialog } from '../components/resume-dialog'
 
 // O formulário (zod e react-hook-form) só carrega quando faz falta
 const loadDialog = () => import('../components/contact-dialog')
@@ -21,6 +22,7 @@ const ContactDialog = lazy(() =>
 
 type ContactContextValue = {
   openContact: (topic?: Topic) => void
+  openResume: () => void
 }
 
 const ContactContext = createContext<ContactContextValue | undefined>(undefined)
@@ -29,6 +31,7 @@ export function ContactProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
   const [topic, setTopic] = useState<Topic>('vaga')
+  const [resumeOpen, setResumeOpen] = useState(false)
 
   // Adianta o download quando o navegador fica livre
   useEffect(() => {
@@ -45,8 +48,10 @@ export function ContactProvider({ children }: { children: ReactNode }) {
     setOpen(true)
   }, [])
 
+  const openResume = useCallback(() => setResumeOpen(true), [])
+
   return (
-    <ContactContext value={{ openContact }}>
+    <ContactContext value={{ openContact, openResume }}>
       {children}
       {mounted && (
         <Suspense fallback={null}>
@@ -57,6 +62,7 @@ export function ContactProvider({ children }: { children: ReactNode }) {
           />
         </Suspense>
       )}
+      <ResumeDialog open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </ContactContext>
   )
 }

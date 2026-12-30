@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import type { Site } from '../data/projects'
+import { useT } from '../i18n/locale'
 import { MOTION_OK, gsap, useGSAP } from '../lib/gsap'
 
 type DesktopShotProps = {
@@ -16,6 +17,7 @@ export function DesktopShot({
   className = '',
   eager,
 }: DesktopShotProps) {
+  const t = useT()
   return (
     <div className={`shot ${className}`}>
       <img
@@ -24,7 +26,10 @@ export function DesktopShot({
         sizes={sizes}
         width={1600}
         height={1000}
-        alt={`Primeira tela do site ${site.name} no computador`}
+        alt={t(
+          `Primeira tela do site ${site.name} no computador`,
+          `First screen of the ${site.name} website on a computer`,
+        )}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
       />
@@ -49,6 +54,7 @@ export function PhoneScroll({
   triggerRef,
   className = '',
 }: PhoneScrollProps) {
+  const t = useT()
   const frameRef = useRef<HTMLDivElement>(null)
   const imgRef = useRef<HTMLImageElement>(null)
 
@@ -86,14 +92,20 @@ export function PhoneScroll({
         className="phone-screen"
         role="region"
         tabIndex={0}
-        aria-label={`Site ${site.name} no celular`}
+        aria-label={t(
+          `Site ${site.name} no celular`,
+          `${site.name} website on a phone`,
+        )}
       >
         <img
           ref={imgRef}
           src={site.shots.mobileFull}
           width={600}
-          height={5538}
-          alt={`Página do site ${site.name} no celular, do topo até o meio`}
+          height={site.shots.mobileFullHeight}
+          alt={t(
+            `Página do site ${site.name} no celular, do topo até o meio`,
+            `The ${site.name} website on a phone, from the top to the middle`,
+          )}
           loading="lazy"
           decoding="async"
         />

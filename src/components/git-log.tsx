@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { commits, lanes } from '../data/timeline'
 import type { Lane } from '../data/timeline'
+import { formatMonth, useLocale, useT } from '../i18n/locale'
+import type { Text } from '../i18n/locale'
 import { MOTION_OK, ScrollTrigger, gsap, useGSAP } from '../lib/gsap'
 import { ExternalLink } from './external-link'
 
@@ -21,10 +23,10 @@ const tipRefs: Record<Lane, string> = {
   main: 'main',
 }
 
-const legend: Record<Lane, string> = {
-  main: 'carreira e estudo',
-  freela: 'sites para clientes',
-  vetinfo: 'o meu produto',
+const legend: Record<Lane, Text> = {
+  main: { pt: 'carreira e estudo', en: 'career and study' },
+  freela: { pt: 'sites para clientes', en: 'websites for clients' },
+  vetinfo: { pt: 'o meu produto', en: 'my own product' },
 }
 
 /**
@@ -33,6 +35,8 @@ const legend: Record<Lane, string> = {
  * e termina no primeiro commit da carreira.
  */
 export function GitLog() {
+  const t = useT()
+  const { locale } = useLocale()
   const rootRef = useRef<HTMLDivElement>(null)
   const dotRefs = useRef<(HTMLSpanElement | null)[]>([])
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -93,7 +97,7 @@ export function GitLog() {
     observer.observe(root)
     document.fonts?.ready.then(measure)
     return () => observer.disconnect()
-  }, [])
+  }, [locale])
 
   // A linha desenha conforme a leitura: a ponta fica a 75% da tela
   useGSAP(
@@ -175,7 +179,7 @@ export function GitLog() {
       )}
 
       <ul
-        aria-label="Legenda das branches"
+        aria-label={t('Legenda das branches', 'Branch legend')}
         className="flex flex-wrap gap-x-5 gap-y-2 pb-8 pl-[calc(var(--rail-x)+2*var(--lane-gap)+var(--log-gap))] text-small text-grafite-2"
       >
         {laneOrder.map((lane) => (
@@ -188,7 +192,7 @@ export function GitLog() {
             <span className="font-mono text-[0.8125rem] font-semibold text-grafite">
               {lane}
             </span>
-            {legend[lane]}
+            {t(legend[lane])}
           </li>
         ))}
       </ul>
@@ -199,7 +203,7 @@ export function GitLog() {
           const isTip = commits.findIndex((c) => c.lane === commit.lane) === i
           return (
             <li
-              key={`${commit.date}-${commit.title}`}
+              key={`${commit.month}-${commit.title.pt}`}
               className="relative pb-9 pl-[calc(var(--rail-x)+2*var(--lane-gap)+var(--log-gap))] last:pb-2 md:grid md:grid-cols-[7.5rem_1fr] md:gap-6"
             >
               <span
@@ -215,11 +219,13 @@ export function GitLog() {
                 }}
               />
               <p className="text-small font-medium text-grafite-2 tabular-nums md:pt-0.5">
-                <time>{commit.date}</time>
+                <time dateTime={commit.month}>
+                  {formatMonth(commit.month, locale)}
+                </time>
               </p>
               <div>
                 <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[1.0625rem] font-bold leading-snug md:text-h3">
-                  {commit.title}
+                  {t(commit.title)}
                   {isTip && (
                     <span
                       className={`ref ${commit.lane === 'vetinfo' ? 'bg-marca text-grafite' : 'border border-linha text-grafite-2'}`}
@@ -230,7 +236,7 @@ export function GitLog() {
                 </h3>
                 {commit.body && (
                   <p className="mt-1.5 max-w-[60ch] text-grafite-2">
-                    {commit.body}
+                    {t(commit.body)}
                   </p>
                 )}
                 {commit.link && (

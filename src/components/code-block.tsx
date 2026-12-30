@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useT } from '../i18n/locale'
 import { ExternalLink } from './external-link'
 import { GitHubIcon } from './icons'
 
@@ -94,6 +95,7 @@ function getHighlighter() {
 
 /** Trecho de código real, com o caminho do arquivo e o link para o GitHub */
 export function CodeBlock({ code, lang, file, href }: Props) {
+  const t = useT()
   const [html, setHtml] = useState<string | null>(null)
 
   useEffect(() => {
@@ -122,7 +124,7 @@ export function CodeBlock({ code, lang, file, href }: Props) {
           className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-papel hover:text-marca"
         >
           <GitHubIcon size={15} />
-          Ver no GitHub
+          {t('Ver no GitHub', 'View on GitHub')}
         </ExternalLink>
       </figcaption>
       <div className="overflow-x-auto p-4 font-mono text-[0.8125rem] leading-[1.7] md:p-5 md:text-[0.875rem]">

@@ -1,25 +1,29 @@
 import { Link } from '@tanstack/react-router'
 import { profile, whatsappLink } from '../data/profile'
+import { useT } from '../i18n/locale'
 import { ExternalLink } from './external-link'
 
 export function Footer() {
+  const t = useT()
   return (
     <footer id="rodape" className="border-t border-linha bg-papel-2">
       <div className="shell grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
         <div>
           <p className="text-h3 font-extrabold">Lucas Fabri</p>
           <p className="mt-2 max-w-[36ch] text-grafite-2">
-            Desenvolvedor full stack em São Paulo. Back-end com Node.js, produto
-            próprio e sites para pequenos negócios.
+            {t(
+              'Desenvolvedor full stack em São Paulo. Back-end com Node.js, produto próprio e sites para pequenos negócios.',
+              'Full stack developer in São Paulo. Back-end with Node.js, my own product and websites for small businesses.',
+            )}
           </p>
         </div>
 
-        <nav aria-label="Páginas">
-          <p className="font-semibold">Páginas</p>
+        <nav aria-label={t('Páginas', 'Pages')}>
+          <p className="font-semibold">{t('Páginas', 'Pages')}</p>
           <ul className="mt-3 space-y-2 text-grafite-2">
             <li>
               <Link to="/" className="hover:text-grafite">
-                Início
+                {t('Início', 'Home')}
               </Link>
             </li>
             <li>
@@ -29,14 +33,14 @@ export function Footer() {
             </li>
             <li>
               <Link to="/sites" className="hover:text-grafite">
-                Sites para negócios
+                {t('Sites para negócios', 'Websites for businesses')}
               </Link>
             </li>
           </ul>
         </nav>
 
         <div>
-          <p className="font-semibold">Contato</p>
+          <p className="font-semibold">{t('Contato', 'Contact')}</p>
           <ul className="mt-3 space-y-2 text-grafite-2">
             <li>
               <a
@@ -48,7 +52,12 @@ export function Footer() {
             </li>
             <li>
               <ExternalLink
-                href={whatsappLink('Oi, Lucas! Vi o seu portfólio.')}
+                href={whatsappLink(
+                  t(
+                    'Oi, Lucas! Vi o seu portfólio.',
+                    'Hi Lucas! I saw your portfolio.',
+                  ),
+                )}
                 className="hover:text-grafite"
               >
                 WhatsApp
@@ -77,12 +86,15 @@ export function Footer() {
       <div className="shell flex flex-col gap-2 border-t border-linha py-6 text-small text-grafite-2 md:flex-row md:justify-between">
         <p>© {new Date().getFullYear()} Lucas Fabri</p>
         <p>
-          Feito com React, TanStack Router, Tailwind e GSAP.{' '}
+          {t(
+            'Feito com React, TanStack Router, Tailwind e GSAP.',
+            'Built with React, TanStack Router, Tailwind and GSAP.',
+          )}{' '}
           <ExternalLink
             href={profile.repo}
             className="underline hover:text-grafite"
           >
-            Ver o código
+            {t('Ver o código', 'See the code')}
           </ExternalLink>
         </p>
       </div>
