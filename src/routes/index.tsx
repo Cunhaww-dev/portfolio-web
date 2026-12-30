@@ -578,13 +578,20 @@ function EducationSection() {
             <p className="flex min-h-7 flex-wrap items-center gap-x-3 gap-y-2 text-small text-grafite-2">
               <span className="font-semibold tabular-nums">{t(item.when)}</span>
               {item.status && (
-                <span className="rounded-full bg-marca px-2.5 py-0.5 font-semibold text-grafite">
-                  {t(item.status)}
+                <span
+                  className={`rounded-full px-2.5 py-0.5 font-semibold text-grafite ${item.status.done ? 'border border-linha' : 'bg-marca'}`}
+                >
+                  {t(item.status.label)}
                 </span>
               )}
             </p>
             <h3 className="mt-3 text-h3 font-bold">{t(item.title)}</h3>
             <p className="mt-1 text-grafite-2">{item.where}</p>
+            {item.detail && (
+              <p className="mt-3 max-w-[48ch] text-grafite-2">
+                {t(item.detail)}
+              </p>
+            )}
           </li>
         ))}
       </ul>

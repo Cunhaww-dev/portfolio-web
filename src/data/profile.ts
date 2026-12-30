@@ -61,7 +61,8 @@ export const education: {
   title: Text
   where: string
   when: Text
-  status?: Text
+  status?: { label: Text; done?: boolean }
+  detail?: Text
 }[] = [
   {
     title: {
@@ -70,12 +71,17 @@ export const education: {
     },
     where: 'Universidade São Judas Tadeu',
     when: { pt: '2024 a 2029', en: '2024 to 2029' },
-    status: { pt: 'Em andamento', en: 'In progress' },
+    status: { label: { pt: 'Em andamento', en: 'In progress' } },
   },
   {
     title: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
     where: 'Impacta Tecnologia',
     when: { pt: 'fev a out de 2024', en: 'Feb to Oct 2024' },
+    status: { label: { pt: 'Concluído', en: 'Completed' }, done: true },
+    detail: {
+      pt: 'Curso intensivo de 8 meses, com a base de HTML, CSS, JavaScript, React e Angular.',
+      en: 'An 8-month intensive course covering the basics of HTML, CSS, JavaScript, React and Angular.',
+    },
   },
 ]
 
