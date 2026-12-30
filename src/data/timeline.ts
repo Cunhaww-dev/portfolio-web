@@ -29,97 +29,33 @@ export const commits: Commit[] = [
     month: '2026-12',
     lane: 'vetinfo',
     title: {
-      pt: 'Infra do VetInfo pronta',
-      en: 'VetInfo infrastructure ready',
+      pt: 'Landing page no ar e servidor pronto',
+      en: 'Landing page live and server ready',
     },
     body: {
-      pt: 'Configurei uma VPS ARM64 na Oracle Cloud com Docker, Nginx, Cloudflare, firewall e backup diário criptografado, com restauração testada.',
-      en: 'I set up an ARM64 VPS on Oracle Cloud with Docker, Nginx, Cloudflare, a firewall and daily encrypted backups, with a tested restore.',
-    },
-  },
-  {
-    month: '2026-12',
-    lane: 'vetinfo',
-    title: {
-      pt: 'Landing page no Cloudflare Workers',
-      en: 'Landing page on Cloudflare Workers',
-    },
-    body: {
-      pt: 'Deploy a cada push. Em dezembro ela já aparecia em primeiro no Google para "vetinfo".',
-      en: 'It deploys on every push. In December it was already the first Google result for "vetinfo".',
+      pt: 'A landing page já aparece em primeiro no Google para "vetinfo". O servidor de produção roda com Docker e backup diário.',
+      en: 'The landing page is already the first Google result for "vetinfo". The production server runs on Docker with daily backups.',
     },
     link: { label: 'vetinfo.com.br', href: 'https://www.vetinfo.com.br' },
   },
   {
     month: '2026-11',
-    lane: 'vetinfo',
-    title: { pt: 'Front-end do VetInfo e CI', en: 'VetInfo front-end and CI' },
-    body: {
-      pt: 'Comecei o front-end em React, Vite e TanStack Router. Os dois repositórios ganharam CI no GitHub Actions.',
-      en: 'I started the front-end with React, Vite and TanStack Router. Both repositories got CI on GitHub Actions.',
-    },
-  },
-  {
-    month: '2026-11',
     lane: 'freela',
     title: {
-      pt: 'Proposta para o Cantinho do Pet',
-      en: 'Pitch for Cantinho do Pet',
-    },
-    body: {
-      pt: 'Landing page que criei para apresentar a uma casa de rações em Guarulhos.',
-      en: 'A landing page I made to pitch to a pet food store in Guarulhos.',
-    },
-  },
-  {
-    month: '2026-10',
-    lane: 'freela',
-    title: { pt: 'Redesign da Lins Services', en: 'Lins Services redesign' },
-  },
-  {
-    month: '2026-10',
-    lane: 'main',
-    title: {
-      pt: 'Laboratório de segurança na AWS',
-      en: 'Security lab on AWS',
-    },
-    body: {
-      pt: 'Ataquei a minha própria aplicação para entender rede na prática. Depois corrigi com TLS e ECS Fargate atrás de um ALB.',
-      en: 'I attacked my own app to learn networking in practice. Then I fixed it with TLS and ECS Fargate behind an ALB.',
-    },
-    link: {
-      label: 'tcp-node-lab',
-      href: 'https://github.com/Cunhaww-dev/tcp-node-lab',
-    },
-  },
-  {
-    month: '2026-10',
-    lane: 'vetinfo',
-    title: { pt: 'A IA do VetInfo, em Python', en: 'VetInfo AI, in Python' },
-    body: {
-      pt: 'Comecei o serviço de IA com arquitetura hexagonal e testes. A regra principal: resposta sem fonte não existe.',
-      en: 'I started the AI service with hexagonal architecture and tests. The main rule: there is no answer without a source.',
+      pt: 'Redesign da Lins e proposta do Cantinho do Pet',
+      en: 'Lins redesign and a pitch for Cantinho do Pet',
     },
   },
   {
     month: '2026-08',
     lane: 'vetinfo',
     title: {
-      pt: 'Recomecei o back-end do zero',
-      en: 'I restarted the back-end from scratch',
+      pt: 'Recomecei o VetInfo do zero',
+      en: 'I restarted VetInfo from scratch',
     },
     body: {
-      pt: 'O projeto virou VetInfo. Troquei o MVC por DDD e Clean Architecture por módulo.',
-      en: 'The project became VetInfo. I replaced MVC with DDD and Clean Architecture per module.',
-    },
-  },
-  {
-    month: '2026-06',
-    lane: 'vetinfo',
-    title: { pt: 'Landing page do VetInfo', en: 'VetInfo landing page' },
-    body: {
-      pt: 'Comecei a landing page, com lista de espera, antes do sistema.',
-      en: 'I started the landing page, with a waitlist, before the system.',
+      pt: 'Troquei o MVC por DDD e Clean Architecture. Depois veio o serviço de IA, em Python.',
+      en: 'I replaced MVC with DDD and Clean Architecture. Later I added the AI service, in Python.',
     },
   },
   {
@@ -143,8 +79,8 @@ export const commits: Commit[] = [
       en: 'Full stack dev at Onlog Express',
     },
     body: {
-      pt: 'Sistemas de logística em produção, com PHP, C#, SQL e Node.js. O Fechamento dos Correios concilia 4,6 milhões de postagens.',
-      en: 'Logistics systems in production, with PHP, C#, SQL and Node.js. The Correios invoice audit reconciles 4.6 million shipments.',
+      pt: 'Sistemas de logística em produção, com PHP, C#, SQL e Node.js.',
+      en: 'Logistics systems in production, with PHP, C#, SQL and Node.js.',
     },
   },
   {
@@ -153,10 +89,9 @@ export const commits: Commit[] = [
     fork: true,
     title: { pt: 'Primeiro freela pago', en: 'First paid freelance job' },
     body: {
-      pt: 'O site da Lins Services, de ponta a ponta: código, domínio, DNS, hospedagem e SEO.',
-      en: 'The Lins Services website, end to end: code, domain, DNS, hosting and SEO.',
+      pt: 'O site da Lins Services, de ponta a ponta: código, domínio, hospedagem e SEO.',
+      en: 'The Lins Services website, end to end: code, domain, hosting and SEO.',
     },
-    link: { label: 'linsservices.com.br', href: 'https://linsservices.com.br' },
   },
   {
     month: '2024-11',
@@ -166,8 +101,8 @@ export const commits: Commit[] = [
       en: 'First job as a dev, at Dopster.io',
     },
     body: {
-      pt: 'Fiz todo o front-end de um sistema fiscal de CT-e em Angular 18, com testes em Jest e código aprovado no SonarQube.',
-      en: 'I built the whole front-end of a CT-e tax document system in Angular 18, with Jest tests and code approved by SonarQube.',
+      pt: 'Fiz o front-end de um sistema fiscal de CT-e em Angular 18, com testes em Jest.',
+      en: 'I built the front-end of a CT-e tax document system in Angular 18, with Jest tests.',
     },
   },
   {
@@ -178,8 +113,8 @@ export const commits: Commit[] = [
       en: 'IT assistant at Elétrica Takei',
     },
     body: {
-      pt: 'Minhas primeiras automações: busca de cabos no sistema de vendas com AutoHotkey, e consultas no SQL Server.',
-      en: 'My first automations: a cable search in the sales system with AutoHotkey, and SQL Server queries.',
+      pt: 'Minhas primeiras automações, com AutoHotkey e SQL Server.',
+      en: 'My first automations, with AutoHotkey and SQL Server.',
     },
   },
 ]
