@@ -1,32 +1,64 @@
-'use client'
+import {
+  createContext,
+  lazy,
+  Suspense,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react'
+import type { ReactNode } from 'react'
+import type { Topic } from '../components/contact-dialog'
 
-import { createContext, useContext, useState, type ReactNode } from 'react'
-import ContactModal from '../components/contactModal'
+// O formulário (zod e react-hook-form) só carrega quando faz falta
+const loadDialog = () => import('../components/contact-dialog')
+const ContactDialog = lazy(() =>
+  loadDialog().then((m) => ({ default: m.ContactDialog })),
+)
 
-type ModalContextValue = {
-  isOpen: boolean
-  openModal: () => void
-  closeModal: () => void
+type ContactContextValue = {
+  openContact: (topic?: Topic) => void
 }
 
-const ModalContext = createContext<ModalContextValue | undefined>(undefined)
+const ContactContext = createContext<ContactContextValue | undefined>(undefined)
 
-export function ModalProvider({ children }: { children: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false)
+export function ContactProvider({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  const [topic, setTopic] = useState<Topic>('vaga')
 
-  const openModal = () => setIsOpen(true)
-  const closeModal = () => setIsOpen(false)
+  // Adianta o download quando o navegador fica livre
+  useEffect(() => {
+    const idle =
+      window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 2500))
+    idle(() => void loadDialog())
+  }, [])
+
+  const openContact = useCallback((next: Topic = 'vaga') => {
+    setTopic(next)
+    setMounted(true)
+    setOpen(true)
+  }, [])
 
   return (
-    <ModalContext.Provider value={{ isOpen, openModal, closeModal }}>
+    <ContactContext value={{ openContact }}>
       {children}
-      <ContactModal isOpen={isOpen} onClose={closeModal} />
-    </ModalContext.Provider>
+      {mounted && (
+        <Suspense fallback={null}>
+          <ContactDialog
+            open={open}
+            topic={topic}
+            onClose={() => setOpen(false)}
+          />
+        </Suspense>
+      )}
+    </ContactContext>
   )
 }
 
-export function useModal() {
-  const ctx = useContext(ModalContext)
-  if (!ctx) throw new Error('useModal must be used within a ModalProvider')
+export function useContact() {
+  const ctx = useContext(ContactContext)
+  if (!ctx)
+    throw new Error('useContact precisa estar dentro do ContactProvider')
   return ctx
 }

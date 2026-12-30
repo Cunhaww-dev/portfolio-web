@@ -1,78 +1,364 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import 'lenis/dist/lenis.css';
 
-@theme inline {
-  --default-font-family: Geist, sans-serif;
-  --font-mono: JetBrains Mono;
-
+/*
+  Tokens do portfólio.
+  Papel e grafite são a base. Musgo é a cor do VetInfo e dos links fortes.
+  Marca-texto é o amarelo: só para destaque (nó alcançado, HEAD, seleção).
+  Tinta é a terceira cor das branches do git log.
+*/
+@theme {
   --font-sans:
-    'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
-    Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+    'Schibsted Grotesk Variable', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
   --font-mono:
-    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
-  --font-nunito: 'Nunito Sans', var(--font-sans);
+    'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Custom zinc palette - subtle dark backgrounds with light text */
-  --color-zinc-950: #0f0f11; /* Main background */
-  --color-zinc-900: #131316; /* Sidebar background (very subtle difference) */
-  --color-zinc-800: #18181b; /* Card/elevated background */
-  --color-zinc-700: #27272a; /* Borders */
-  --color-zinc-600: #3f3f46; /* Hover states */
-  --color-zinc-500: #52525b; /* Active/interactive */
-  --color-zinc-400: #a1a1aa; /* Muted text */
-  --color-zinc-300: #d4d4d8; /* Secondary text */
-  --color-zinc-200: #e4e4e7; /* Primary text */
-  --color-zinc-100: #f4f4f5; /* Bright text */
-  --color-zinc-50: #fafafa; /* Brightest highlights */
+  --color-papel: #f2f4f1;
+  --color-papel-2: #e6eae5;
+  --color-grafite: #1e2421;
+  --color-grafite-2: #4b5550;
+  --color-musgo: #2f5d50;
+  --color-musgo-2: #244a40;
+  --color-musgo-claro: #cfe0d8;
+  --color-marca: #f2d14b;
+  --color-tinta: #2e4a7d;
+  --color-linha: #c9d0cb;
+
+  /* Escala de tipo: mobile primeiro, cresce até ~1280px */
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.1875rem, 1.07rem + 0.5vw, 1.4375rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.01em;
+  --text-h3: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h2: clamp(2rem, 1.5rem + 2.1vw, 3.5rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h1: clamp(2.75rem, 1.8rem + 4.2vw, 5.75rem);
+  --text-h1--line-height: 0.96;
+  --text-h1--letter-spacing: -0.04em;
+  --text-hero: clamp(3.75rem, 1.4rem + 10vw, 10.5rem);
+  --text-hero--line-height: 0.86;
+  --text-hero--letter-spacing: -0.055em;
+
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
-    @apply bg-zinc-50 text-zinc-800 antialiased;
-    overflow-x: hidden;
+    background: var(--color-papel);
+    color: var(--color-grafite);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-marca);
+    color: var(--color-grafite);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-tinta);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-marca);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+@layer components {
+  .shell {
+    width: min(100% - 2.5rem, 76rem);
+    margin-inline: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  @media (min-width: 48rem) {
+    .shell {
+      width: min(100% - 4rem, 76rem);
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s var(--ease-saida);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--color-grafite);
+    color: var(--color-papel);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-musgo);
+  }
+
+  .btn-ghost {
+    border: 1.5px solid
+      color-mix(in oklab, var(--color-grafite) 28%, transparent);
+    color: var(--color-grafite);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-grafite);
+    background: color-mix(in oklab, var(--color-grafite) 5%, transparent);
+  }
+
+  .btn-claro {
+    background: var(--color-papel);
+    color: var(--color-grafite);
+  }
+
+  .btn-claro:hover {
+    background: var(--color-marca);
+  }
+
+  .btn-borda-clara {
+    border: 1.5px solid color-mix(in oklab, var(--color-papel) 45%, transparent);
+    color: var(--color-papel);
+  }
+
+  .btn-borda-clara:hover {
+    border-color: var(--color-papel);
+    background: color-mix(in oklab, var(--color-papel) 10%, transparent);
+  }
+
+  .btn-whats {
+    background: #187a43;
+    color: #fff;
+  }
+
+  .btn-whats:hover {
+    background: #12613a;
+  }
+
+  /* Link com sublinhado de marca-texto que enche no hover */
+  .link-marca {
+    text-decoration: none;
+    background-image: linear-gradient(var(--color-marca), var(--color-marca));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0.28em;
+    padding-inline: 0.06em;
+    transition: background-size 0.25s var(--ease-saida);
+  }
+
+  .link-marca:hover {
+    background-size: 100% 100%;
+  }
+
+  .tipo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-linha);
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--color-grafite-2);
+    background: var(--color-papel);
+  }
+
+  .ref {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.05rem 0.45rem;
+    border-radius: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  /* Trilho do git log que corre pela home */
+  .rail-scope {
+    --rail-x: 0.5rem;
+    --rail-pad: 2.25rem;
+    --lane-gap: 1rem;
+    --log-gap: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .rail-scope {
+      --rail-x: 0.75rem;
+      --rail-pad: 4.5rem;
+      --lane-gap: 1.375rem;
+      --log-gap: 1.75rem;
+    }
+  }
+
+  .rail {
+    position: relative;
+    padding-left: var(--rail-pad);
+  }
+
+  .rail-line,
+  .rail-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--rail-x) - 1px);
+    width: 2px;
+    border-radius: 2px;
+  }
+
+  .rail-line {
+    background: var(--color-linha);
+  }
+
+  .rail-fill {
+    background: var(--color-grafite);
+    transform-origin: top;
+  }
+
+  /* Fica dentro do título da seção, alinhado com a primeira linha */
+  .rail-node {
+    position: absolute;
+    top: calc(0.5lh - 0.5rem);
+    left: calc(var(--rail-x) - var(--rail-pad) - 0.5rem);
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    border: 2.5px solid var(--color-grafite);
+    background: var(--color-papel);
+    transition:
+      background-color 0.3s,
+      transform 0.4s var(--ease-saida);
+  }
+
+  .rail-node.is-reached {
+    background: var(--color-marca);
+    transform: scale(1.15);
+  }
+
+  .phone {
+    position: relative;
+    aspect-ratio: 9 / 19.2;
+    border-radius: 2.4rem;
+    border: 10px solid var(--color-grafite);
+    background: var(--color-grafite);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgb(30 36 33 / 0.45);
+  }
+
+  .phone::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: 0.45rem;
+    left: 50%;
+    width: 28%;
+    height: 1.1rem;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: var(--color-grafite);
+  }
+
+  .phone-screen {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 1.7rem;
+    background: #fff;
+  }
+
+  .phone-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    will-change: transform;
+  }
+
+  .shot {
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-linha);
+    background: var(--color-papel-2);
+    overflow: hidden;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }
 
-.animate-fade-in {
-  animation: fade-in 1s ease-out forwards;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Sem animação, o celular vira uma tela que a pessoa rola */
+  .phone-screen {
+    overflow-y: auto;
+  }
 }
 
-.animate-fade-in-delay-1s {
-  animation: fade-in 1s ease-out 1s forwards;
-}
-
-/* safe-area helpers — iOS (env + constant) e fallback zero */
-.safe-area-top {
-  /* safari/new spec */
-  padding-top: env(safe-area-inset-top);
-  /* legacy iOS */
-  padding-top: constant(safe-area-inset-top);
-}
-
-.safe-area-bottom {
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-bottom: constant(safe-area-inset-bottom);
-}
-
-/* utilitário que combina compensação fixa (header height) + safe area */
-.pt-header-safe {
-  /* exemplo: header tem 5rem (h-20 = 5rem) -> ajusta conforme sua altura */
-  padding-top: calc(5rem + env(safe-area-inset-top));
-  padding-top: calc(5rem + constant(safe-area-inset-top));
-}
-
-/* fallback com valor padrão (para navegadores que não suportam env) */
-.pt-header-safe-fallback {
-  padding-top: calc(5rem + var(--safe-area-top, 0px));
+/* O shiki desenha o <pre> com fundo próprio: aqui ele herda o do bloco */
+.code-block pre {
+  background: transparent !important;
+  margin: 0;
+  width: max-content;
+  min-width: 100%;
 }
