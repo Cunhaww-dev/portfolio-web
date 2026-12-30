@@ -84,6 +84,7 @@ export function PhoneScroll({
     <div ref={frameRef} className={`phone ${className}`}>
       <div
         className="phone-screen"
+        role="region"
         tabIndex={0}
         aria-label={`Site ${site.name} no celular`}
       >

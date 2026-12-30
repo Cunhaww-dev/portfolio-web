@@ -44,20 +44,30 @@ export const stack = [
   },
 ] as const
 
+/** Os dados batem com o currículo de 23/12/2026 */
 export const education = [
   {
-    title: 'Ciência da Computação',
-    where: 'Universidade São Judas',
-    when: '2024 a 2029, em andamento',
+    title: 'Bacharelado em Ciência da Computação',
+    where: 'Universidade São Judas Tadeu',
+    when: '2024 a 2029',
+    status: 'Em andamento',
   },
   {
-    title: 'Ignite',
-    where: 'Rocketseat',
-    when: 'Concluído',
+    title: 'Desenvolvedor Full Stack',
+    where: 'Impacta Tecnologia',
+    when: 'fev a out de 2024',
+    status: '',
   },
-  {
-    title: 'Inglês B2',
-    where: 'EF SET 57/100',
-    when: 'Agosto de 2026',
-  },
+] as const
+
+export const courses = [
+  { name: 'Ignite', where: 'Rocketseat', note: 'Concluído' },
+  { name: 'Full Stack', where: 'Rocketseat', note: '' },
+  { name: 'Cloud Practitioner', where: 'AWS Skill Builder', note: 'Estudando' },
+] as const
+
+export const languages = [
+  { name: 'Português', level: 'Nativo' },
+  { name: 'Inglês', level: 'B2, EF SET 57/100' },
+  { name: 'Italiano', level: 'Básico' },
 ] as const

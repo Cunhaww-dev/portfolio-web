@@ -6,7 +6,14 @@ import { GitLog } from '../components/git-log'
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from '../components/icons'
 import { DesktopShot } from '../components/site-visuals'
 import { concepts, otherProjects, sites } from '../data/projects'
-import { education, profile, stack, whatsappLink } from '../data/profile'
+import {
+  courses,
+  education,
+  languages,
+  profile,
+  stack,
+  whatsappLink,
+} from '../data/profile'
 import { MOTION_OK, ScrollTrigger, SplitText, gsap, useGSAP } from '../lib/gsap'
 import { useContact } from '../lib/modal-context'
 import { useDocumentMeta } from '../lib/use-document-meta'
@@ -107,6 +114,7 @@ function Home() {
           <SitesSection />
           <OtherProjectsSection />
           <ToolsSection />
+          <EducationSection />
 
           <section
             id="trajetoria"
@@ -339,7 +347,7 @@ function SitesSection() {
         </div>
       </article>
 
-      <div className="mt-14 grid gap-12 sm:grid-cols-2 sm:gap-8">
+      <div className="mt-14 grid gap-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
         {items.map((site) => (
           <article key={site.slug}>
             <DesktopShot site={site} sizes="(min-width: 640px) 40vw, 90vw" />
@@ -444,7 +452,7 @@ function ToolsSection() {
       aria-labelledby="ferramentas-title"
       className="py-16 md:py-24"
     >
-      <SectionTitle id="ferramentas-title">Ferramentas e formação</SectionTitle>
+      <SectionTitle id="ferramentas-title">Ferramentas</SectionTitle>
 
       <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
         {stack.map((group) => (
@@ -463,19 +471,75 @@ function ToolsSection() {
           </div>
         ))}
       </div>
+    </section>
+  )
+}
 
-      <dl className="mt-12 grid gap-6 border-t border-linha pt-8 sm:grid-cols-3">
+function EducationSection() {
+  return (
+    <section
+      id="formacao"
+      aria-labelledby="formacao-title"
+      className="py-16 md:py-24"
+    >
+      <SectionTitle id="formacao-title">Formação</SectionTitle>
+
+      <ul className="mt-10 grid gap-8 md:grid-cols-2 md:gap-8">
         {education.map((item) => (
-          <div key={item.title}>
-            <dt className="font-bold">{item.title}</dt>
-            <dd className="mt-1 text-grafite-2">
-              {item.where}
-              <br />
-              {item.when}
-            </dd>
-          </div>
+          <li key={item.title} className="border-t-2 border-grafite pt-5">
+            <p className="flex min-h-7 flex-wrap items-center gap-x-3 gap-y-2 text-small text-grafite-2">
+              <span className="font-semibold tabular-nums">{item.when}</span>
+              {item.status && (
+                <span className="rounded-full bg-marca px-2.5 py-0.5 font-semibold text-grafite">
+                  {item.status}
+                </span>
+              )}
+            </p>
+            <h3 className="mt-3 text-h3 font-bold">{item.title}</h3>
+            <p className="mt-1 text-grafite-2">{item.where}</p>
+          </li>
         ))}
-      </dl>
+      </ul>
+
+      <div className="mt-12 grid gap-10 rounded-[1.75rem] bg-papel-2 p-6 sm:grid-cols-2 md:p-8">
+        <div>
+          <h3 className="font-bold">Cursos</h3>
+          <ul className="mt-4 grid gap-3">
+            {courses.map((course) => (
+              <li
+                key={`${course.where}-${course.name}`}
+                className="flex items-baseline justify-between gap-4 border-b border-linha pb-3 last:border-b-0 last:pb-0"
+              >
+                <span>
+                  <span className="font-semibold">{course.name}</span>
+                  <span className="text-grafite-2">, {course.where}</span>
+                </span>
+                {course.note && (
+                  <span className="shrink-0 text-small text-grafite-2">
+                    {course.note}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="font-bold">Idiomas</h3>
+          <ul className="mt-4 grid gap-3">
+            {languages.map((lang) => (
+              <li
+                key={lang.name}
+                className="flex items-baseline justify-between gap-4 border-b border-linha pb-3 last:border-b-0 last:pb-0"
+              >
+                <span className="font-semibold">{lang.name}</span>
+                <span className="shrink-0 text-small text-grafite-2">
+                  {lang.level}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   )
 }
