@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useT } from '../i18n/locale'
 import { ExternalLink } from './external-link'
-import { GitHubIcon } from './icons'
+import { GitHubIcon, LockIcon } from './icons'
 
 type Lang = 'typescript' | 'python'
 
@@ -9,7 +9,8 @@ type Props = {
   code: string
   lang: Lang
   file: string
-  href: string
+  /** Sem href, o trecho é de um repositório privado */
+  href?: string
 }
 
 // Tema próprio, nas cores do portfólio, para o código não parecer colado de outro site
@@ -93,7 +94,7 @@ function getHighlighter() {
   return highlighter
 }
 
-/** Trecho de código real, com o caminho do arquivo e o link para o GitHub */
+/** Trecho de código real, com o caminho do arquivo e, se o repositório for público, o link para o GitHub */
 export function CodeBlock({ code, lang, file, href }: Props) {
   const t = useT()
   const [html, setHtml] = useState<string | null>(null)
@@ -119,13 +120,20 @@ export function CodeBlock({ code, lang, file, href }: Props) {
         <span className="truncate font-mono text-[0.8125rem] text-[#b7c1bb]">
           {file}
         </span>
-        <ExternalLink
-          href={href}
-          className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-papel hover:text-marca"
-        >
-          <GitHubIcon size={15} />
-          {t('Ver no GitHub', 'View on GitHub')}
-        </ExternalLink>
+        {href ? (
+          <ExternalLink
+            href={href}
+            className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-papel hover:text-marca"
+          >
+            <GitHubIcon size={15} />
+            {t('Ver no GitHub', 'View on GitHub')}
+          </ExternalLink>
+        ) : (
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-[#b7c1bb]">
+            <LockIcon size={15} />
+            {t('Repositório privado', 'Private repository')}
+          </span>
+        )}
       </figcaption>
       <div className="overflow-x-auto p-4 font-mono text-[0.8125rem] leading-[1.7] md:p-5 md:text-[0.875rem]">
         {html ? (

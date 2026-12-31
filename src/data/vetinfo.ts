@@ -5,14 +5,14 @@ import type { Text } from '../i18n/locale'
   Números conferidos no GitHub e nas notas do projeto em 30/12/2026.
 */
 
-export const repos: { name: string; text: Text; href: string }[] = [
+/** Sem href: o repositório é privado (back-end e IA vão guardar dados de pacientes) */
+export const repos: { name: string; text: Text; href?: string }[] = [
   {
     name: 'vetinfo-backend',
     text: {
       pt: 'API em Node.js, Express 5, Prisma 7 e PostgreSQL 18.',
       en: 'API with Node.js, Express 5, Prisma 7 and PostgreSQL 18.',
     },
-    href: 'https://github.com/Cunhaww-dev/vetinfo-backend',
   },
   {
     name: 'vetinfo-frontend',
@@ -28,7 +28,6 @@ export const repos: { name: string; text: Text; href: string }[] = [
       pt: 'Serviço de IA em Python, com arquitetura hexagonal.',
       en: 'AI service in Python, with hexagonal architecture.',
     },
-    href: 'https://github.com/Cunhaww-dev/vetinfo-ia',
   },
   {
     name: 'Vetinfo-LP',
@@ -300,7 +299,6 @@ export const iaRules: Text[] = [
 
 export const codeBackend = {
   file: 'src/modules/visits/application/register-visit.usecase.ts',
-  href: 'https://github.com/Cunhaww-dev/vetinfo-backend/blob/main/src/modules/visits/application/register-visit.usecase.ts#L20-L49',
   code: `
 export class RegisterVisit {
   constructor(
@@ -336,7 +334,6 @@ export class RegisterVisit {
 
 export const codeIa = {
   file: 'src/vetinfo_ia/application/answer_question.py',
-  href: 'https://github.com/Cunhaww-dev/vetinfo-ia/blob/master/src/vetinfo_ia/application/answer_question.py',
   code: `
 from vetinfo_ia.application.ports import AnswerModel, ChunkSearch
 from vetinfo_ia.domain.answer import Answer

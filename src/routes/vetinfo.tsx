@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import type { ReactNode } from 'react'
 import { CodeBlock } from '../components/code-block'
 import { ExternalLink } from '../components/external-link'
-import { GitHubIcon, LinkedInIcon } from '../components/icons'
+import { GitHubIcon, LinkedInIcon, LockIcon } from '../components/icons'
 import { SectionLink } from '../components/section-link'
 import { DesktopShot } from '../components/site-visuals'
 import { profile } from '../data/profile'
@@ -398,28 +398,52 @@ function VetInfoPage() {
 
       <CaseSection id="codigo" title={t('O código', 'The code')}>
         <ul className="border-b border-linha">
-          {repos.map((repo) => (
-            <li key={repo.name} className="border-t border-linha">
-              <ExternalLink
-                href={repo.href}
-                className="group flex items-center justify-between gap-4 py-5"
-              >
-                <span>
-                  <span className="flex items-center gap-2 font-mono font-semibold">
+          {repos.map((repo) => {
+            const info = (
+              <span>
+                <span className="flex items-center gap-2 font-mono font-semibold">
+                  {repo.href ? (
                     <GitHubIcon size={18} />
-                    {repo.name}
-                  </span>
-                  <span className="mt-1 block text-grafite-2">
-                    {t(repo.text)}
-                  </span>
+                  ) : (
+                    <LockIcon size={18} />
+                  )}
+                  {repo.name}
                 </span>
-                <span className="link-marca shrink-0 font-semibold">
-                  {t('Abrir', 'Open')}
+                <span className="mt-1 block text-grafite-2">
+                  {t(repo.text)}
                 </span>
-              </ExternalLink>
-            </li>
-          ))}
+              </span>
+            )
+            return (
+              <li key={repo.name} className="border-t border-linha">
+                {repo.href ? (
+                  <ExternalLink
+                    href={repo.href}
+                    className="group flex items-center justify-between gap-4 py-5"
+                  >
+                    {info}
+                    <span className="link-marca shrink-0 font-semibold">
+                      {t('Abrir', 'Open')}
+                    </span>
+                  </ExternalLink>
+                ) : (
+                  <div className="flex items-center justify-between gap-4 py-5">
+                    {info}
+                    <span className="shrink-0 text-small font-semibold text-grafite-2">
+                      {t('Privado', 'Private')}
+                    </span>
+                  </div>
+                )}
+              </li>
+            )
+          })}
         </ul>
+        <p className="mt-6 max-w-[60ch] text-grafite-2">
+          {t(
+            'O back-end e a IA são privados, porque vão guardar dados de pacientes e tutores. Numa entrevista eu abro o código e mostro qualquer parte.',
+            'The back-end and the AI are private, because they will store data about patients and pet owners. In an interview I can open the code and show any part of it.',
+          )}
+        </p>
       </CaseSection>
 
       <FinalCta />
