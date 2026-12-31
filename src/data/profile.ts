@@ -108,8 +108,4 @@ export const languages: { name: Text; level: Text }[] = [
     name: { pt: 'Inglês', en: 'English' },
     level: same('B2, EF SET 57/100'),
   },
-  {
-    name: { pt: 'Italiano', en: 'Italian' },
-    level: { pt: 'Básico', en: 'Basic' },
-  },
 ]
