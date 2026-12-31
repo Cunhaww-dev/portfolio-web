@@ -71,7 +71,12 @@ CHROME_PATH=/caminho/do/chrome pnpm shots lins
 
 ## Sites conceito
 
-Os sites conceito são negócios fictícios. Cada um mora no seu próprio repositório (`conceito-padaria` e `conceito-contabil`). O build de cada um vai para `public/conceitos/<nome>/` com o comando `pnpm build:portfolio`, rodado dentro do repositório do site.
+Os sites conceito são negócios fictícios. Cada um mora no seu próprio repositório, privado:
+
+- [conceito-padaria](https://github.com/Cunhaww-dev/conceito-padaria): Padaria Sabiá
+- [conceito-contabil](https://github.com/Cunhaww-dev/conceito-contabil): Duas Vias Contabilidade
+
+O build de cada um vai para `public/conceitos/<nome>/` com o comando `pnpm build:portfolio`, rodado dentro do repositório do site. Os dois repositórios precisam estar clonados lado a lado com este, na mesma pasta.
 
 ## Deploy
 
