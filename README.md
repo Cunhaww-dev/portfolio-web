@@ -38,6 +38,7 @@ pnpm lint           # lint com o Biome
 | Sites e outros projetos                 | `src/data/projects.ts`              |
 | Trajetória (git log)                    | `src/data/timeline.ts`              |
 | Conteúdo do case do VetInfo             | `src/data/vetinfo.ts`               |
+| Título e descrição de cada página (SEO) | `src/data/seo.ts`                   |
 | Cores, fontes e tamanhos                | `@theme` em `src/index.css`         |
 | Endpoint do formulário                  | `src/components/contact-dialog.tsx` |
 
@@ -78,9 +79,17 @@ Os sites conceito são negócios fictícios. Cada um mora no seu próprio reposi
 
 O build de cada um vai para `public/conceitos/<nome>/` com o comando `pnpm build:portfolio`, rodado dentro do repositório do site. Os dois repositórios precisam estar clonados lado a lado com este, na mesma pasta.
 
+## SEO
+
+O app roda no navegador, então sem ajuda toda rota entregaria o mesmo HTML, com o título da home. Para o Google e as prévias de link (WhatsApp, LinkedIn) lerem o texto certo sem rodar JavaScript, o plugin `seoPages` do `vite.config.ts` grava no build um HTML por página (`index.html`, `vetinfo.html` e `sites.html`), com título, descrição, link canônico e Open Graph em português. Os textos ficam em `src/data/seo.ts`, e as rotas usam o mesmo arquivo para trocar o título ao mudar de idioma.
+
+- O `index.html` tem os dados estruturados (`WebSite` e `Person`), que dão o nome "Lucas Fabri" ao site nos resultados do Google. A página `/sites` ganha também um `Service`.
+- Favicons: `favicon.ico` (16, 32 e 48 px), `favicon.svg`, `favicon-96x96.png` e os ícones do `site.webmanifest`. O Google pede um ícone com lado múltiplo de 48 px.
+- Os sites conceito podem ser rastreados, mas saem do índice pelo cabeçalho `X-Robots-Tag: noindex` (no `vercel.json`).
+
 ## Deploy
 
-Vercel. O `vercel.json` manda toda rota para o `index.html`, menos as pastas `conceitos/`, `images/` e `assets/`, que são arquivos estáticos. Os links antigos `/about` e `/contact` redirecionam para a home.
+Vercel. O `vercel.json` entrega `/vetinfo` e `/sites` pelos seus HTMLs e manda o resto das rotas para o `index.html`, menos as pastas `conceitos/`, `images/` e `assets/`, que são arquivos estáticos. Os links antigos `/about` e `/contact` redirecionam para a home.
 
 ## Animações e acessibilidade
 
