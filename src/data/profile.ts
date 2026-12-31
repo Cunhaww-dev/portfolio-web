@@ -87,8 +87,8 @@ export const courses: {
     where: 'Impacta Tecnologia',
     note: done,
     detail: {
-      pt: 'Intensivo de 8 meses em 2024: HTML, CSS, JavaScript, React e Angular',
-      en: '8-month intensive course in 2024: HTML, CSS, JavaScript, React and Angular',
+      pt: 'Intensivo de 8 meses em 2024: HTML, CSS, JavaScript, React, Angular e C# com .NET',
+      en: '8-month intensive course in 2024: HTML, CSS, JavaScript, React, Angular and C# with .NET',
     },
   },
   { name: 'Full Stack', where: 'Rocketseat', note: done },
