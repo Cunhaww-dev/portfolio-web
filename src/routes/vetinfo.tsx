@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { CodeBlock } from '../components/code-block'
 import { ExternalLink } from '../components/external-link'
 import { GitHubIcon, LinkedInIcon } from '../components/icons'
+import { SectionLink } from '../components/section-link'
 import { DesktopShot } from '../components/site-visuals'
 import { profile } from '../data/profile'
 import { sites } from '../data/projects'
@@ -48,12 +49,12 @@ function VetInfoPage() {
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
         // "VetInfo" é igual nas duas línguas, então o split não precisa refazer
-        const split = SplitText.create('[data-split]', {
         // Mesma folga do nome na home (.hero-char-mask), senão o "o" corta
+        const split = SplitText.create('[data-split]', {
           type: 'chars',
           mask: 'chars',
-        })
           charsClass: 'hero-char',
+        })
         gsap
           .timeline({ defaults: { ease: 'expo.out' } })
           .from(split.chars, {
@@ -453,9 +454,9 @@ function Hero() {
         <ExternalLink href={lp.url} className="btn btn-primary" arrow>
           {t('Abrir vetinfo.com.br', 'Open vetinfo.com.br')}
         </ExternalLink>
-        <a href="#arquitetura" className="btn btn-ghost">
+        <SectionLink to="arquitetura" className="btn btn-ghost">
           {t('Ver a arquitetura', 'See the architecture')}
-        </a>
+        </SectionLink>
       </div>
 
       <div className="mt-14 grid grid-cols-1 gap-10 md:mt-20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-center md:gap-14">

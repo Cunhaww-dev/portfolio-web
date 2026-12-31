@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { ExternalLink } from '../components/external-link'
+import { SectionLink } from '../components/section-link'
 import { GitHubIcon, WhatsAppIcon } from '../components/icons'
 import { DesktopShot, PhoneScroll } from '../components/site-visuals'
 import { concepts, kindLabel, sites } from '../data/projects'
@@ -124,8 +125,8 @@ function SitesPage() {
         SplitText.create('[data-split]', {
           type: 'lines',
           mask: 'lines',
-          autoSplit: true,
           linesClass: 'split-line',
+          autoSplit: true,
           onSplit: (self) =>
             gsap.from(self.lines, {
               yPercent: 105,
@@ -161,9 +162,9 @@ function SitesPage() {
             <WhatsAppIcon size={18} />
             {t('Pedir um orçamento', 'Ask for a quote')}
           </ExternalLink>
-          <a href="#trabalho" className="btn btn-ghost">
+          <SectionLink to="trabalho" className="btn btn-ghost">
             {t('Ver os sites', 'See the websites')}
-          </a>
+          </SectionLink>
         </div>
       </section>
 

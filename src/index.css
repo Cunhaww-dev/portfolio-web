@@ -96,6 +96,11 @@
     scroll-margin-top: 5.5rem;
   }
 
+  /* Seção que recebe foco pelo SectionLink: o foco é só para o leitor de tela */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
   img {
     max-width: 100%;
     height: auto;

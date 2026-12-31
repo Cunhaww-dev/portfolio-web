@@ -7,6 +7,7 @@ import {
 import { useEffect } from 'react'
 import { Footer } from '../components/footer'
 import { Header } from '../components/header'
+import { SectionLink } from '../components/section-link'
 import { LocaleProvider, useLocale, useT } from '../i18n/locale'
 import { ScrollTrigger } from '../lib/gsap'
 import { ContactProvider } from '../lib/modal-context'
@@ -39,12 +40,12 @@ function RootLayout() {
 function SkipLink() {
   const t = useT()
   return (
-    <a
-      href="#conteudo"
+    <SectionLink
+      to="conteudo"
       className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-grafite focus:px-5 focus:py-3 focus:text-papel"
     >
       {t('Pular para o conteúdo', 'Skip to content')}
-    </a>
+    </SectionLink>
   )
 }
 
