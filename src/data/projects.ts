@@ -174,6 +174,7 @@ export const concepts: Site[] = [
     stack: ['React', 'Vite', 'Tailwind', 'GSAP', 'Lenis'],
     url: '/conceitos/padaria/',
     urlLabel: 'Padaria Sabiá',
+    repo: 'https://github.com/Cunhaww-dev/conceito-padaria',
     shots: shots('padaria'),
   },
   {
@@ -205,6 +206,7 @@ export const concepts: Site[] = [
     stack: ['React', 'Vite', 'Tailwind', 'GSAP', 'Zod'],
     url: '/conceitos/contabil/',
     urlLabel: 'Duas Vias Contabilidade',
+    repo: 'https://github.com/Cunhaww-dev/conceito-contabil',
     shots: shots('contabil'),
   },
 ]

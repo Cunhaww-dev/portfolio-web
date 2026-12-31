@@ -71,7 +71,7 @@ CHROME_PATH=/caminho/do/chrome pnpm shots lins
 
 ## Sites conceito
 
-Os sites conceito são negócios fictícios. Cada um mora no seu próprio repositório, privado:
+Os sites conceito são negócios fictícios. Cada um mora no seu próprio repositório:
 
 - [conceito-padaria](https://github.com/Cunhaww-dev/conceito-padaria): Padaria Sabiá
 - [conceito-contabil](https://github.com/Cunhaww-dev/conceito-contabil): Duas Vias Contabilidade
