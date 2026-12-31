@@ -61,8 +61,7 @@ export const education: {
   title: Text
   where: string
   when: Text
-  status?: { label: Text; done?: boolean }
-  detail?: Text
+  status?: Text
 }[] = [
   {
     title: {
@@ -71,27 +70,29 @@ export const education: {
     },
     where: 'Universidade São Judas Tadeu',
     when: { pt: '2024 a 2029', en: '2024 to 2029' },
-    status: { label: { pt: 'Em andamento', en: 'In progress' } },
-  },
-  {
-    title: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
-    where: 'Impacta Tecnologia',
-    when: { pt: 'fev a out de 2024', en: 'Feb to Oct 2024' },
-    status: { label: { pt: 'Concluído', en: 'Completed' }, done: true },
-    detail: {
-      pt: 'Curso intensivo de 8 meses, com a base de HTML, CSS, JavaScript, React e Angular.',
-      en: 'An 8-month intensive course covering the basics of HTML, CSS, JavaScript, React and Angular.',
-    },
+    status: { pt: 'Em andamento', en: 'In progress' },
   },
 ]
 
-export const courses: { name: string; where: string; note?: Text }[] = [
+const done: Text = { pt: 'Concluído', en: 'Completed' }
+
+export const courses: {
+  name: string
+  where: string
+  note?: Text
+  detail?: Text
+}[] = [
   {
-    name: 'Ignite',
-    where: 'Rocketseat',
-    note: { pt: 'Concluído', en: 'Completed' },
+    name: 'Full Stack',
+    where: 'Impacta Tecnologia',
+    note: done,
+    detail: {
+      pt: 'Intensivo de 8 meses em 2024: HTML, CSS, JavaScript, React e Angular',
+      en: '8-month intensive course in 2024: HTML, CSS, JavaScript, React and Angular',
+    },
   },
-  { name: 'Full Stack', where: 'Rocketseat' },
+  { name: 'Full Stack', where: 'Rocketseat', note: done },
+  { name: 'Ignite', where: 'Rocketseat', note: done },
   {
     name: 'Cloud Practitioner',
     where: 'AWS Skill Builder',

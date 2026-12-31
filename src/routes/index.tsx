@@ -572,26 +572,21 @@ function EducationSection() {
         {t('Formação', 'Education')}
       </SectionTitle>
 
-      <ul className="mt-10 grid gap-8 md:grid-cols-2 md:gap-8">
+      <ul
+        className={`mt-10 grid gap-8 ${education.length > 1 ? 'md:grid-cols-2' : ''}`}
+      >
         {education.map((item) => (
           <li key={item.title.pt} className="border-t-2 border-grafite pt-5">
             <p className="flex min-h-7 flex-wrap items-center gap-x-3 gap-y-2 text-small text-grafite-2">
               <span className="font-semibold tabular-nums">{t(item.when)}</span>
               {item.status && (
-                <span
-                  className={`rounded-full px-2.5 py-0.5 font-semibold text-grafite ${item.status.done ? 'border border-linha' : 'bg-marca'}`}
-                >
-                  {t(item.status.label)}
+                <span className="rounded-full bg-marca px-2.5 py-0.5 font-semibold text-grafite">
+                  {t(item.status)}
                 </span>
               )}
             </p>
             <h3 className="mt-3 text-h3 font-bold">{t(item.title)}</h3>
             <p className="mt-1 text-grafite-2">{item.where}</p>
-            {item.detail && (
-              <p className="mt-3 max-w-[48ch] text-grafite-2">
-                {t(item.detail)}
-              </p>
-            )}
           </li>
         ))}
       </ul>
@@ -608,6 +603,11 @@ function EducationSection() {
                 <span>
                   <span className="font-semibold">{course.name}</span>
                   <span className="text-grafite-2">, {course.where}</span>
+                  {course.detail && (
+                    <span className="mt-1 block text-small text-grafite-2">
+                      {t(course.detail)}
+                    </span>
+                  )}
                 </span>
                 {course.note && (
                   <span className="shrink-0 text-small text-grafite-2">
