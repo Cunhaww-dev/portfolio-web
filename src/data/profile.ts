@@ -3,7 +3,7 @@ import type { Text } from '../i18n/locale'
 export const profile = {
   name: 'Lucas Fabri',
   email: 'dev.cunhaww@gmail.com',
-  whatsapp: '5511960549510',
+  whatsapp: '5511991251696',
   github: 'https://github.com/Cunhaww-dev',
   linkedin: 'https://www.linkedin.com/in/lucas-cunha-fabri/',
   repo: 'https://github.com/Cunhaww-dev/portfolio-web',
