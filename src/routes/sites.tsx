@@ -125,6 +125,7 @@ function SitesPage() {
           type: 'lines',
           mask: 'lines',
           autoSplit: true,
+          linesClass: 'split-line',
           onSplit: (self) =>
             gsap.from(self.lines, {
               yPercent: 105,

@@ -49,12 +49,19 @@ function VetInfoPage() {
       mm.add(MOTION_OK, () => {
         // "VetInfo" é igual nas duas línguas, então o split não precisa refazer
         const split = SplitText.create('[data-split]', {
+        // Mesma folga do nome na home (.hero-char-mask), senão o "o" corta
           type: 'chars',
           mask: 'chars',
         })
+          charsClass: 'hero-char',
         gsap
           .timeline({ defaults: { ease: 'expo.out' } })
-          .from(split.chars, { yPercent: 110, duration: 1.1, stagger: 0.04 })
+          .from(split.chars, {
+            yPercent: 110,
+            duration: 1.1,
+            stagger: 0.04,
+            onComplete: () => split.revert(),
+          })
           .from(
             '[data-fade]',
             { y: 18, autoAlpha: 0, duration: 0.7, stagger: 0.07 },

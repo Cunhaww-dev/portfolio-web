@@ -211,9 +211,10 @@
     background: var(--color-papel);
   }
 
-  /* Folga na máscara de cada letra do nome: o espaçamento negativo
-     deixa o desenho da letra passar da caixa, e o overflow cortava */
-  .hero-char-mask {
+  /* Folga nas máscaras do SplitText: o espaçamento negativo e a entrelinha
+     curta deixam o desenho da letra passar da caixa, e o overflow cortava */
+  .hero-char-mask,
+  .split-line-mask {
     padding: 0.1em 0.12em;
     margin: -0.1em -0.12em;
   }
