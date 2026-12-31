@@ -4,7 +4,15 @@
     { "source": "/about", "destination": "/#trajetoria", "permanent": true },
     { "source": "/contact", "destination": "/#contato", "permanent": true }
   ],
+  "headers": [
+    {
+      "source": "/conceitos/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
   "rewrites": [
+    { "source": "/vetinfo", "destination": "/vetinfo.html" },
+    { "source": "/sites", "destination": "/sites.html" },
     {
       "source": "/((?!conceitos/|images/|assets/).*)",
       "destination": "/index.html"

@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useRouterState } from '@tanstack/react-router'
-
-const SITE = 'https://www.lucasfabri.com.br'
+import { SITE } from '../data/seo'
 
 function setMeta(selector: string, attr: string, value: string) {
   document.querySelector(selector)?.setAttribute(attr, value)
@@ -9,7 +8,8 @@ function setMeta(selector: string, attr: string, value: string) {
 
 /**
  * Atualiza o título, a descrição, o link canônico e o Open Graph da página.
- * O Google lê esses dados depois de rodar o JavaScript.
+ * Os textos em português também vão para o HTML no build (vite.config.ts).
+ * Aqui eles mudam ao trocar de página ou de idioma.
  */
 export function useDocumentMeta(
   title: string,

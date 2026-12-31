@@ -24,6 +24,7 @@ import {
 import { formatMonth, useLocale, useT } from '../i18n/locale'
 import { MOTION_OK, SplitText, gsap, useGSAP } from '../lib/gsap'
 import { useContact } from '../lib/modal-context'
+import { pages } from '../data/seo'
 import { useDocumentMeta } from '../lib/use-document-meta'
 
 export const Route = createFileRoute('/vetinfo')({
@@ -35,13 +36,7 @@ const lp = sites.find((s) => s.slug === 'vetinfo-lp')!
 function VetInfoPage() {
   const t = useT()
   const { locale } = useLocale()
-  useDocumentMeta(
-    t('VetInfo: o case | Lucas Fabri', 'VetInfo: case study | Lucas Fabri'),
-    t(
-      'Como eu construo o VetInfo, um prontuário digital para veterinários: DDD e Clean Architecture em Node.js, testes, CI, IA em Python e infra própria.',
-      'How I build VetInfo, a digital medical record for vets: DDD and Clean Architecture in Node.js, tests, CI, AI in Python and my own infrastructure.',
-    ),
-  )
+  useDocumentMeta(t(pages.vetinfo.title), t(pages.vetinfo.description))
   const scopeRef = useRef<HTMLDivElement>(null)
 
   useGSAP(

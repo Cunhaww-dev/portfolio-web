@@ -18,6 +18,7 @@ import { concepts, kindLabel, otherProjects, sites } from '../data/projects'
 import { useLocale, useT } from '../i18n/locale'
 import { MOTION_OK, ScrollTrigger, SplitText, gsap, useGSAP } from '../lib/gsap'
 import { useContact } from '../lib/modal-context'
+import { pages } from '../data/seo'
 import { useDocumentMeta } from '../lib/use-document-meta'
 
 export const Route = createFileRoute('/')({
@@ -28,16 +29,7 @@ const vetinfoSite = sites.find((s) => s.slug === 'vetinfo-lp')!
 
 function Home() {
   const t = useT()
-  useDocumentMeta(
-    t(
-      'Lucas Fabri | Desenvolvedor full stack',
-      'Lucas Fabri | Full stack developer',
-    ),
-    t(
-      'Desenvolvedor full stack em São Paulo. Construo o VetInfo, um prontuário digital para veterinários, e faço sites para pequenos negócios.',
-      'Full stack developer in São Paulo. I build VetInfo, a digital medical record for vets, and I make websites for small businesses.',
-    ),
-  )
+  useDocumentMeta(t(pages.home.title), t(pages.home.description))
   const scopeRef = useRef<HTMLDivElement>(null)
 
   useGSAP(

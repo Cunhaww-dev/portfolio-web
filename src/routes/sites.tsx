@@ -11,6 +11,7 @@ import { useLocale, useT } from '../i18n/locale'
 import type { Text } from '../i18n/locale'
 import { MOTION_OK, SplitText, gsap, useGSAP } from '../lib/gsap'
 import { useContact } from '../lib/modal-context'
+import { pages } from '../data/seo'
 import { useDocumentMeta } from '../lib/use-document-meta'
 
 export const Route = createFileRoute('/sites')({
@@ -85,16 +86,7 @@ function SitesPage() {
   const t = useT()
   const { locale } = useLocale()
   const quote = useQuoteLink()
-  useDocumentMeta(
-    t(
-      'Sites para pequenos negócios | Lucas Fabri',
-      'Websites for small businesses | Lucas Fabri',
-    ),
-    t(
-      'Landing pages e sites institucionais feitos primeiro para o celular, com WhatsApp, SEO e domínio próprio. Veja os sites que eu já fiz.',
-      'Landing pages and company websites made for phones first, with WhatsApp, SEO and your own domain. See the websites I have built.',
-    ),
-  )
+  useDocumentMeta(t(pages.sites.title), t(pages.sites.description))
   const scopeRef = useRef<HTMLDivElement>(null)
 
   // A entrada roda uma vez
